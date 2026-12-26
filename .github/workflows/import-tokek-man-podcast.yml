@@ -1,0 +1,40 @@
+name: Import Tokek Man podcast video
+
+# One-time job: downloads the finished podcast video into tokek-man-movie/,
+# checks that the file is complete, commits it, and then removes itself.
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/import-tokek-man-podcast.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download video
+        run: |
+          set -e
+          F="tokek-man-movie/Tokek-Man-Podcast-Teman-Gelap-ft-Kang-Jun-ho.mp4"
+          mkdir -p tokek-man-movie
+          curl -fL --retry 3 -o "$F" \
+            "https://d2ol7oe51mr4n9.cloudfront.net/user_3M0VTwymKGkZet5trsoAQklSdRb/4b015ec4-2223-4c81-9fb9-d8129579affc.mp4"
+          ls -la tokek-man-movie
+          test "$(stat -c %s "$F")" = "98925983"
+          echo "c642f456b514048f4c81484d29c81b8b  $F" | md5sum -c -
+
+      - name: Commit video and remove this workflow
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q .github/workflows/import-tokek-man-podcast.yml
+          git add "tokek-man-movie/Tokek-Man-Podcast-Teman-Gelap-ft-Kang-Jun-ho.mp4"
+          git commit -m "Tokek Man movie: add podcast Teman Gelap ft. Kang Jun-ho (video penuh 1080p)"
+          git push
