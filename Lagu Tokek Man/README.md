@@ -7,6 +7,7 @@ Halaman dengar: https://rddx02-sketch.github.io/Lagu%20Tokek%20Man/
 | File | Isi |
 |---|---|
 | `Tokek-Man-Takkan-Padam.mp3` | Takkan Padam · Lagu tema resmi film Tokek Man · 3:30 |
+| `Tokek-Man-Alon-Alon-Anak-Ngamen.mp3` | Alon-Alon (You're Not Alone) — Versi Anak Ngamen · Pelan-Pelan · Indonesia, Jawa, Inggris, Jepang · 2:35 |
 | `Tokek-Man-Alon-Alon-Ngamen.mp3` | Alon-Alon (You're Not Alone) — Versi Ngamen · Pelan-Pelan · Indonesia, Jawa, Inggris · 3:00 |
 | `Tokek-Man-Alon-Alon-Gitar-Santai.mp3` | Alon-Alon (You're Not Alone) — Versi Gitar Santai · Pelan-Pelan · Indonesia, Jawa, Inggris · 3:00 |
 | `Tokek-Man-Mlaku-Wae-Ngamen.mp3` | Mlaku Wae — Versi Ngamen · Jalan Terus · Indonesia, Jawa, Inggris · 3:20 |
@@ -20,6 +21,41 @@ Halaman dengar: https://rddx02-sketch.github.io/Lagu%20Tokek%20Man/
 ## Aturan nama file
 
 `Tokek-Man-<Judul>-<Versi>.mp3`, tanpa spasi.
+
+## Lirik: Alon-Alon (You're Not Alone) — Versi Anak Ngamen
+
+```
+Hei, kamu yang di sana
+Yang pura-pura kuat
+Istirahatlah sebentar
+Dunia tak akan lewat
+
+Mlaku wae, alon-alon
+Daijoubu, ora popo
+Keep moving forward, step by step
+You're not alone
+
+Tak harus hari ini
+Tak harus sempurna
+Kamu masih di sini
+Itu sudah luar biasa
+
+Mlaku wae, alon-alon
+Daijoubu, ora popo
+Keep moving forward, step by step
+You're not alone
+
+Kimi wa hitori ja nai
+Issho ni arukou
+
+Mlaku wae, alon-alon
+Daijoubu, ora popo
+Keep moving forward, step by step
+You're not alone
+
+Step by step...
+You're not alone
+```
 
 ## Lirik: Alon-Alon (You're Not Alone) — Versi Ngamen
 
