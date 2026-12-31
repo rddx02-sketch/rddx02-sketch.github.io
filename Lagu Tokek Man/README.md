@@ -7,6 +7,7 @@ Halaman dengar: https://rddx02-sketch.github.io/Lagu%20Tokek%20Man/
 | File | Isi |
 |---|---|
 | `Tokek-Man-Takkan-Padam.mp3` | Takkan Padam · Lagu tema resmi film Tokek Man · 3:30 |
+| `Tokek-Man-Alon-Alon-Ngamen.mp3` | Alon-Alon (You're Not Alone) — Versi Ngamen · Pelan-Pelan · Indonesia, Jawa, Inggris · 3:00 |
 | `Tokek-Man-Mlaku-Wae-Ngamen.mp3` | Mlaku Wae — Versi Ngamen · Jalan Terus · Indonesia, Jawa, Inggris · 3:20 |
 | `Tokek-Man-Isih-Ngadeg-Akustik.mp3` | Isih Ngadeg — Akustik · Masih Berdiri · Indonesia, Jawa, Inggris · 3:15 |
 | `Tokek-Man-Isih-Ngadeg-Chill.mp3` | Isih Ngadeg — Chill · Masih Berdiri · Indonesia, Jawa, Inggris · 3:15 |
@@ -18,6 +19,52 @@ Halaman dengar: https://rddx02-sketch.github.io/Lagu%20Tokek%20Man/
 ## Aturan nama file
 
 `Tokek-Man-<Judul>-<Versi>.mp3`, tanpa spasi.
+
+## Lirik: Alon-Alon (You're Not Alone) — Versi Ngamen
+
+```
+Aku pernah jatuh
+Aku pernah kalah
+Tapi aku belajar
+Luka bukan salah
+
+Yang hilang, biarlah
+Yang pergi, relakan
+Selama masih bernapas
+Masih ada jalan
+
+Mlaku wae, alon-alon
+Ora popo, ora popo
+Mlaku wae, alon-alon
+You're not alone
+
+Kalau kamu lelah
+Duduklah di sini
+Nangis juga boleh
+Besok jalan lagi
+
+Mlaku wae, alon-alon
+Ora popo, ora popo
+Mlaku wae, alon-alon
+You're not alone
+
+Urip mung mampir ngombe
+So love while you can
+Sing wis, yo wis
+Just take my hand
+
+Mlaku wae, alon-alon
+Ora popo, ora popo
+Mlaku wae, alon-alon
+You're not alone
+Mlaku wae, alon-alon
+Ora popo, ora popo
+Mlaku wae, alon-alon
+You're not alone
+
+Alon-alon...
+You're not alone
+```
 
 ## Lirik: Mlaku Wae — Versi Ngamen
 
