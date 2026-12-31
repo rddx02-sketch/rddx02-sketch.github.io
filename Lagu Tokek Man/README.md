@@ -7,6 +7,7 @@ Halaman dengar: https://rddx02-sketch.github.io/Lagu%20Tokek%20Man/
 | File | Isi |
 |---|---|
 | `Tokek-Man-Takkan-Padam.mp3` | Takkan Padam · Lagu tema resmi film Tokek Man · 3:30 |
+| `Tokek-Man-Mlaku-Wae-Ngamen.mp3` | Mlaku Wae — Versi Ngamen · Jalan Terus · Indonesia, Jawa, Inggris · 3:20 |
 | `Tokek-Man-Isih-Ngadeg-Akustik.mp3` | Isih Ngadeg — Akustik · Masih Berdiri · Indonesia, Jawa, Inggris · 3:15 |
 | `Tokek-Man-Isih-Ngadeg-Chill.mp3` | Isih Ngadeg — Chill · Masih Berdiri · Indonesia, Jawa, Inggris · 3:15 |
 | `Tokek-Man-Tangi-Maneh-Versi-2-Jepang.mp3` | Tangi Maneh — Versi 2 · Bangkit Lagi · Jawa, Indonesia, Inggris, Jepang · 3:30 |
@@ -17,6 +18,61 @@ Halaman dengar: https://rddx02-sketch.github.io/Lagu%20Tokek%20Man/
 ## Aturan nama file
 
 `Tokek-Man-<Judul>-<Versi>.mp3`, tanpa spasi.
+
+## Lirik: Mlaku Wae — Versi Ngamen
+
+```
+Sepatuku wis bolong, langkahku masih ada
+Hujan turun di jalan, aku nyanyi saja
+Pernah jatuh, pernah patah, siapa yang tak pernah
+Yang penting besok pagi, aku masih melangkah
+
+Nek kesel, leren sik
+Nanging ojo nyerah
+
+Mlaku wae, mlaku wae
+Walau pelan, walau luka
+Mlaku wae, mlaku wae
+Keep on walking, you'll be okay
+Hati yang pernah patah
+Masih bisa bernyanyi
+Mlaku wae, mlaku wae
+Sampai ketemu pagi
+
+Recehan di topi ini, bukan ukuran mimpi
+Selama ada suara, aku belum berhenti
+Untuk kamu yang lewat, yang sembunyikan luka
+This song is for you, mari nyanyi berdua
+
+Nek kesel, leren sik
+Nanging ojo nyerah
+
+Mlaku wae, mlaku wae
+Walau pelan, walau luka
+Mlaku wae, mlaku wae
+Keep on walking, you'll be okay
+Hati yang pernah patah
+Masih bisa bernyanyi
+Mlaku wae, mlaku wae
+Sampai ketemu pagi
+
+Ooh, aku rapopo
+Ooh, I'm gonna be fine
+Loro iki mung mampir
+It won't stay for life
+
+Mlaku wae, mlaku wae
+Walau pelan, walau luka
+Mlaku wae, mlaku wae
+Keep on walking, you'll be okay
+Hati yang pernah patah
+Masih bisa bernyanyi
+Mlaku wae, mlaku wae
+Sampai ketemu pagi
+
+Mlaku wae...
+Sampai ketemu pagi
+```
 
 ## Lirik: Isih Ngadeg — Akustik
 
