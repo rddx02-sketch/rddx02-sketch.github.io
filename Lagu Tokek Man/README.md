@@ -7,6 +7,7 @@ Halaman dengar: https://rddx02-sketch.github.io/Lagu%20Tokek%20Man/
 | File | Isi |
 |---|---|
 | `Tokek-Man-Takkan-Padam.mp3` | Takkan Padam · Lagu tema resmi film Tokek Man · 3:30 |
+| `Tokek-Man-Alon-Alon-Remaja-Serak.mp3` | Alon-Alon (You're Not Alone) — Versi Remaja Serak · Pelan-Pelan · Indonesia, Jawa, Inggris, Jepang · 2:35 |
 | `Tokek-Man-Alon-Alon-Anak-Ngamen.mp3` | Alon-Alon (You're Not Alone) — Versi Anak Ngamen · Pelan-Pelan · Indonesia, Jawa, Inggris, Jepang · 2:35 |
 | `Tokek-Man-Alon-Alon-Ngamen.mp3` | Alon-Alon (You're Not Alone) — Versi Ngamen · Pelan-Pelan · Indonesia, Jawa, Inggris · 3:00 |
 | `Tokek-Man-Alon-Alon-Gitar-Santai.mp3` | Alon-Alon (You're Not Alone) — Versi Gitar Santai · Pelan-Pelan · Indonesia, Jawa, Inggris · 3:00 |
