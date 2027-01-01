@@ -1,0 +1,8 @@
+{
+  "name": "tokek-man-3d",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "esbuild src/main.js --bundle --format=esm --minify --outfile=main.js" },
+  "dependencies": { "three": "0.170.0" },
+  "devDependencies": { "esbuild": "^0.24.0" }
+}

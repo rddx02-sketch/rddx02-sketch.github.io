@@ -1,6 +1,35 @@
 # Tokek Man 3D
 
-Folder khusus game Tokek Man versi 3D realistik. Terpisah dari game lama di `tokek-man/`.
+Gim aksi 3D Tokek Man yang realistis. Terpisah dari gim lama di `tokek-man/`.
+
+**Main di sini: https://rddx02-sketch.github.io/tokek-man-3d/** (HP, tablet, laptop, dan PC, tanpa pasang aplikasi)
+
+## Misi 1: Hujan di Kota Gulita
+
+Patroli atap saat distrik pelabuhan padam, kejar truk di jalan tol, lalu bertarung di Dermaga 13. Kemajuan tersimpan di perangkat masing-masing.
+
+| Tombol | HP | Laptop / PC |
+| --- | --- | --- |
+| Bergerak | Jempol kiri | W A S D |
+| Melihat | Geser sisi kanan | Tetikus |
+| Serang, tembak di motor | Serang | J atau klik kiri |
+| Tangkis saat tanda biru | Tangkis | K atau klik kanan |
+| Hindar saat segitiga merah | Hindar | C |
+| Lompat, dua kali lompatan plasma, tahan melayang | Lompat | Spasi |
+| Ledakan sonar | Sonar | Q |
+
+Stik gim juga bisa dipakai. Mutu gambar dipilih otomatis sesuai perangkat dan bisa diubah di Pengaturan.
+
+## Isi folder
+
+| Bagian | Isi |
+| --- | --- |
+| `index.html`, `main.js` | Gim yang tayang |
+| `src/` | Kode sumber. Bangun ulang dengan `npm install` lalu `npm run build` |
+| `tex/`, `*.glb`, `*.bin`, `*.json`, `font/` | Tekstur, model 3D, gerakan, dan huruf |
+| `sampul.jpg`, `ikon.png` | Gambar saat tautan dibagikan, dan ikon |
+
+Kredit pihak ketiga: three.js (lisensi MIT), huruf Anton dan Barlow Condensed (SIL Open Font License), gerakan tubuh dari CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu, didanai NSF EIA-0196217).
 
 ## Character sheet
 
@@ -15,7 +44,7 @@ Folder khusus game Tokek Man versi 3D realistik. Terpisah dari game lama di `tok
 | `character-sheet/7-Mobil-Tokek-Mekanik.jpg` | Mobil persegi dengan senjata plasma dan lengan lipat |
 | `character-sheet/8-Robot-Tokek-Raksasa.jpg` | Robot raksasa 6,75 meter, 1,5x robot pertama, dua jet plasma serong ke bawah untuk terbang |
 | `character-sheet/9-Robot-Penjaga-Markas.jpg` | Kai-02: robot humanoid 1,9 meter, cerdas, penjaga markas |
-| `character-sheet/10-Tokek-Man-Kepala.jpg` | Kepala dan topeng Tokek Man dari 4 sisi, mengikuti wajah di film realistik Penjaga Kota Gulita |
+| `character-sheet/10-Tokek-Man-Kepala.jpg` | Kepala dan topeng Tokek Man dari 4 sisi, mengikuti wajah di character sheet nomor 1 |
 | `character-sheet/11-Tokek-Man-Badan-Zirah.jpg` | Badan dan zirah Tokek Man dari 4 sisi, tanpa jubah dan ekor |
 
 Folder `acuan-3d/` berisi potongan tiap sisi yang dipakai untuk membuat model 3D.
@@ -27,4 +56,6 @@ Keempat mobil dipakai sebagai pilihan mobil Tokek Man di dalam game.
 - Emblem telapak tokek selalu 5 jari dan berwarna oranye. Ungu hanya untuk kembaran jahat.
 - Mata topeng menyala kuning-oranye, tidak tembus pandang, tanpa kelopak dan tanpa kedipan.
 - Ekor mengarah lurus ke belakang dan keluar lewat belahan jubah, tidak menembus kain.
+- Jubah ungu gelap dengan tepi bawah sobek, sama dengan character sheet nomor 1.
+- Kembaran jahat memakai topeng hitam polos, mantel kulit hitam sobek, garis ungu, dan emblem ungu 5 jari.
 - Sirip motor hanya di belakang jok, tepat di garis tengah.
