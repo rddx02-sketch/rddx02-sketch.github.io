@@ -13,7 +13,7 @@ Folder khusus game Tokek Man versi 3D realistik. Terpisah dari game lama di `tok
 | `character-sheet/5-Mobil-Tokek-Sport-A.jpg` | Mobil sport ramping |
 | `character-sheet/6-Mobil-Tokek-Sport-B.jpg` | Mobil sport lapis baja |
 | `character-sheet/7-Mobil-Tokek-Mekanik.jpg` | Mobil persegi dengan senjata plasma dan lengan lipat |
-| `character-sheet/8-Robot-Tokek-Raksasa.jpg` | Robot raksasa 6,75 meter, 1,5x robot pertama |
+| `character-sheet/8-Robot-Tokek-Raksasa.jpg` | Robot raksasa 6,75 meter, 1,5x robot pertama, dua jet plasma serong ke bawah untuk terbang |
 | `character-sheet/9-Robot-Penjaga-Markas.jpg` | Robot humanoid 1,9 meter, cerdas, penjaga markas |
 
 Keempat mobil dipakai sebagai pilihan mobil Tokek Man di dalam game.
