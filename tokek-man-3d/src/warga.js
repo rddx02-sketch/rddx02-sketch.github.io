@@ -1,9 +1,9 @@
-// The technician of the radio tower: sits, breathes, looks up at the hero, moves his jaw when he speaks
-import * as THREE from 'three';import {patchHero} from './heromat.js';import {bakeGeo} from './veh.js';
-export class Warga{static async load(g){const t=g.tier,tx=(u,s)=>g.L.loadAsync(u).then(x=>{x.flipY=false;x.anisotropy=t.aniso;if(s)x.colorSpace=THREE.SRGBColorSpace;return x});const[f,a,n,r]=await Promise.all([g.G.loadAsync('teknisi.glb'),tx('tex/teknisi_a_1024.webp',1),tx('tex/teknisi_n_1024.webp'),tx('tex/teknisi_r_1024.webp')]);return new Warga(bakeGeo(f.scene),a,n,r)}
-constructor(G,a,n,r){this.u={uHd:{value:new THREE.Vector2},uTw:{value:0},uSh:{value:1}};this.key={value:new THREE.Vector3(1.0,1.5,1.0)};this.pl={value:0};const m=this.m=new THREE.MeshStandardMaterial({map:a,normalMap:n,roughnessMap:r,metalnessMap:r,aoMap:r,metalness:1,roughness:1});
-m.onBeforeCompile=s=>{Object.assign(s.uniforms,this.u);s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nuniform vec2 uHd;uniform float uTw,uSh;').replace('#include <begin_vertex>',`vec3 transformed=position;{float hw=smoothstep(HN0,HN1,position.y)*step(length(position.xz-vec2(0.,HZ)),.24),br=sin(uTw*2.1),sh=sin(uTw*23.)*.0011*uSh;float ch=smoothstep(.45,.75,position.y)*(1.-hw);transformed.z+=br*.006*ch;transformed.y+=br*.004*ch;transformed.x+=sh*smoothstep(.3,.8,position.y);vec3 pv=vec3(0.,HN0,HZ);vec3 q=transformed-pv;float a=uHd.x*hw,b=uHd.y*hw;q.yz=mat2(cos(b),sin(b),-sin(b),cos(b))*q.yz;q.xz=mat2(cos(a),-sin(a),sin(a),cos(a))*q.xz;transformed=mix(transformed,q+pv,hw);}`.replace(/HN0/g,Warga.N0).replace(/HN1/g,Warga.N1).replace(/HZ/g,Warga.HZ))};
-patchHero(m,'body',{pl:this.pl,key:this.key,face:.75,tag:'wg'});const e=this.mesh=new THREE.Mesh(G,m);e.castShadow=true;e.receiveShadow=true;this.root=new THREE.Group;this.root.add(e);this.hx=this.hy=0}
-look(y,p=0){this.hx=y;this.hy=p}
-update(dt){this.u.uTw.value+=dt;const h=this.u.uHd.value,k=Math.min(1,dt*2.2);h.x+=(this.hx-h.x)*k;h.y+=(this.hy-h.y)*k}}
-Warga.N0='.84';Warga.N1='.93';Warga.HZ='-.10';
+// People of the city as photographs on cards, two states each: they breathe, turn to the lens, and move their lips when they speak
+import * as THREE from 'three';import {card,loadCard} from './jalan.js';
+export class Warga{
+// n: picture, h: height of one picture in metres, r: its width by its height, k: brightness
+constructor(g,n,h,r,k=.9){this.g=g;this.root=new THREE.Group;this.c=card(h*r,h,{two:1,bb:1,k});this.c.frustumCulled=false;this.root.add(this.c);loadCard(g,this.c,n);this.h=h;this.sc=.6;this.T=Math.random()*9;this.s=this.to=this.talkT=0}
+say(w){this.talkT=w}
+// for a speech bubble above the head
+head(o){return o.copy(this.root.position).setY(this.root.position.y+this.h*.86)}
+step(dt){this.T+=dt;const t=this.T;if(this.talkT>0){this.talkT-=dt;const o=.16+.50*Math.sin(t*15.3)*Math.sin(t*4.1+.7)+.42*Math.sin(t*24.1+1.3)*(.5+.5*Math.sin(t*6.7));this.s+=((o>.12?1:0)-this.s)*Math.min(1,dt*28)}else this.s+=(this.to-this.s)*Math.min(1,dt*12);this.c.material.uniforms.s.value=this.s}}

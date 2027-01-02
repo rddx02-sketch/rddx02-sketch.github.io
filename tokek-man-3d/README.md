@@ -8,7 +8,13 @@ Gim aksi 3D Tokek Man yang realistis. Terpisah dari gim lama di `tokek-man/`.
 
 Satu kota padam. Satu tokek terjaga. Patroli atap saat distrik pelabuhan padam, kejar truk di jalan tol, lalu bertarung di Dermaga 13. Kemajuan tersimpan di perangkat masing-masing.
 
-**Tujuh Tokek:** tekan Serang tepat saat cincin menutup di tubuh lawan. Tiap ketukan tepat menambah satu bunyi tokek: ganjil untung, genap rugi. Bunyi ketujuh melepas sabetan ekor. Nilai akhir misi juga dihitung dalam tokek, dari 1 sampai 7.
+**Tujuh Tokek:** tekan Serang tepat saat cincin menutup di tubuh lawan. Tiap ketukan tepat menambah satu bunyi tokek: ganjil untung, genap rugi. Bunyi ketujuh melepas sabetan ekor. Nilai akhir misi juga dihitung dalam tokek, dari 1 sampai 7. Enam bagian misi masing-masing punya satu tantangan; tiap tantangan yang berhasil menambah satu tokek.
+
+**Tiga pilihan kekuatan:** sesudah atap pertama, sesudah menara radio, dan sebelum bos, pemain memilih satu dari tiga peningkatan.
+
+## Patroli malam
+
+Terbuka setelah Misi 1 tamat. Kota yang sama bebas dijelajahi, dengan tiga suar tiap malam: robot di atap, penjaga yang harus dilumpuhkan tanpa suara, cincin terbang, baterai untuk warung tenda, atau kucing oranye yang harus diantar pulang. Setiap malam susunannya berbeda.
 
 | Tombol | HP | Laptop / PC |
 | --- | --- | --- |
@@ -19,13 +25,15 @@ Satu kota padam. Satu tokek terjaga. Patroli atap saat distrik pelabuhan padam, 
 | Hindar saat segitiga merah | Hindar | C |
 | Lompat, dua kali lompatan plasma, tahan melayang | Lompat | Spasi |
 | Ledakan sonar, tahan di dermaga untuk Sonar Penghancur | Sonar | Q |
-| Mata tokek: melihat robot menembus tembok | Mata | Tab |
+| Mata tokek: melihat robot menembus tembok dan arah tujuan | Mata | Tab |
 | Selip motor: tarik mundur sambil berbelok | Jempol kiri ke bawah | S sambil A atau D |
 | Dorongan plasma di motor | Pacu | Shift |
 
 Stik gim juga bisa dipakai. Di Pengaturan ada mutu gambar, bahasa (Indonesia atau Inggris), ukuran teks, kecerahan, dan pengurang kilat serta getaran.
 
 Alamat tambahan: `?l=en` membuka versi bahasa Inggris, `?t=5` menampilkan tantangan "Temanmu dapat 5 tokek".
+
+Petunjuk arah: denyut plasma jingga di kabel berlari ke tempat tujuan. Penanda wajik baru muncul setelah sepuluh detik tanpa kemajuan, atau saat Mata dipakai.
 
 ## Isi folder
 
@@ -34,6 +42,7 @@ Alamat tambahan: `?l=en` membuka versi bahasa Inggris, `?t=5` menampilkan tantan
 | `index.html`, `main.js` | Gim yang tayang |
 | `src/` | Kode sumber. Bangun ulang dengan `npm install` lalu `npm run build` |
 | `tex/`, `*.glb`, `*.bin`, `*.json`, `font/` | Tekstur, model 3D, gerakan, dan huruf |
+| `suara/` | "Tujuh Tokek": suara asli tujuh detik (MP3, M4A) dan video tegaknya untuk media sosial |
 | `sampul.jpg`, `ikon.png`, `muat-*.webp` | Gambar saat tautan dibagikan, ikon, dan gambar halaman muat |
 
 Kredit pihak ketiga: three.js (lisensi MIT), huruf Anton dan Barlow Condensed (SIL Open Font License), gerakan tubuh dari CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu, didanai NSF EIA-0196217).

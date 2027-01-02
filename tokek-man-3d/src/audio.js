@@ -37,6 +37,7 @@ case'hurt':O({f:110,f2:38,d:.25,g:.95});N({t:'lowpass',f:1400,f2:200,d:.18,g:.65
 case'warn':O({t:'square',f:980,f2:1480,d:.10,g:.07,lp:3600});O({f:1960,d:.14,g:.08,w:.05});break;
 case'warnH':O({t:'sawtooth',f:150,f2:84,d:.55,g:.26,lp:900,am:24});O({f:520,f2:260,d:.34,g:.11});break;
 case'alert':O({t:'square',f:420,d:.12,g:.06,lp:2200});O({t:'square',f:630,d:.18,g:.06,lp:2200,w:.13});break;
+case'siren':for(let i=0;i<2;i++){const w=i*.62;O({t:'triangle',f:i?740:960,f2:i?735:955,d:.56,g:.15,w,lp:2600});O({t:'sawtooth',f:i?741:962,f2:i?736:957,d:.56,g:.035,w,lp:2200})}break;case'egg':N({t:'lowpass',f:1500,f2:300,d:.07,g:.22});N({f:2600+R()*1200,q:1.6,d:.035,g:.14});N({t:'lowpass',f:520,f2:160,d:.14,g:.22,w:.03});break;case'purr':for(let i=0;i<16;i++){const w=i*.062+R()*.006,k=Math.sin((i+.5)/16*Math.PI);O({t:'sawtooth',f:62+R()*6,f2:44,d:.05,g:.30*k,w,lp:420,lp2:160});N({t:'lowpass',f:300,f2:140,d:.05,g:.22*k,w})}break;
 case'zap':for(let i=0;i<7;i++){const w=i*.075+R()*.05;N({f:2600+R()*3400,q:1.1,d:.05+R()*.05,g:.30,w});O({t:'sawtooth',f:100+R()*20,f2:96,d:.09,g:.24,lp:2600,w})}O({t:'square',f:50,f2:48,d:.62,g:.16,lp:900});N({t:'highpass',f:5200,d:.5,g:.16});O({f:120,f2:34,d:.35,g:.6});break;case'zapt':N({f:3600+R()*2600,q:1.2,d:.05,g:.16});N({f:2400+R()*2600,q:1.2,d:.04,g:.12,w:.06+R()*.05});O({t:'sawtooth',f:100,f2:98,d:.10,g:.05,lp:2000});break;
 case'down':O({t:'sawtooth',f:340,f2:34,d:1.0,g:.20,lp:1400,lp2:160,am:31});O({f:76,f2:30,d:.38,g:.7,w:.18});N({t:'highpass',f:3200,d:.5,g:.06,w:.1});break;
 case'break':N({t:'highpass',f:2200,f2:5200,d:.55,g:.34});M(900,.12,.7);O({f:140,f2:32,d:.5,g:.9});break;
@@ -73,6 +74,7 @@ case'slip':N({f:1750,f2:1250,q:5,d:1.15,a:.06,g:.15});N({f:2600,f2:1900,q:6,d:1.
 case'skid':N({f:1500,f2:850,q:3.2,d:1.9,a:.1,g:.38});N({f:2300,f2:1300,q:4,d:1.7,a:.1,g:.20});break;
 case'braam':for(const d of[0,.07,-.09,12.04])O({t:'sawtooth',f:mid(38+d),d:2.6,a:.09,g:.17,lp:300,lp2:1500});O({f:mid(26),d:2.8,g:.8,a:.05});break;
 case'riser':N({f:200,f2:5200,d:.2,a:o.d||2,g:.26,q:1.2});O({t:'sawtooth',f:55,f2:220,d:.2,a:o.d||2,g:.09,lp:900});break;
+case'meong':this.croak(t,540,.17,.17*v,780,[900,2300],7);this.croak(t+.15,780,.42,.21*v,455,[1150,2800],6);break;
 case'laugh':for(let i=0;i<6;i++)this.croak(t+i*.19,116-i*5,.12,.22*v);break}}
 // the call of a gecko: to - kek
 tokek(t,v=1){this.croak(t,330,.11,.34*v,560,[820,1900]);this.croak(t+.17,420,.22,.40*v,290,[1450,2700],62)}

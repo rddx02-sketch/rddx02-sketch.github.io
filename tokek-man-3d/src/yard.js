@@ -38,6 +38,9 @@ K.walk(-19.2,3.4,19.2,3.4,6.35,{w:1.6,c:[1,.16,.07],tk:.42,li:1.7});
 for(const[x,z,,c]of PUD){const A=c,Z=[x+.25,.03,z+.15],n=9;let p=null;for(let i=0;i<=n;i++){const t=i/n,q=[A[0]+(Z[0]-A[0])*t,A[1]+(Z[1]-A[1])*t-3.2*t*(1-t)*Math.min(1,A[1]/6),A[2]+(Z[2]-A[2])*t];q[1]=Math.max(.03,q[1]);if(p)K.seg(p,q,.024,'dark',[.6,.5,.4]);p=q}}
 // red ship lamps on the walls of containers
 for(const s of[-1,1])for(const z of[-10.5,2,13.5]){g.cyl('metal',s*19.45,7.9,z,.05,1.3,{n:6,c:[.3,.3,.32]});g.cyl('glow',s*19.45,9.2,z,.13,.24,{n:10,c:[1,.06,.03],dome:.06});K.light([s*18.6,8.9,z],[1,.07,.04],z==2?90:60,17,{halo:2.4,hk:.9})}
+for(const q of[[-19.1,7.8,-.6,0,.26],[19.1,7.8,6.2,0,.24],[-12.6,5.2,21.7,0,.24],[-15.2,2.6,-8.2,0,.22]])K.spill(...q);
+// one container carries a number
+K.num=[[-19.262,1.06,1.9,Math.PI/2,3.3]];
 // light from the open truck
 K.light([3.5,1.9,-7.9],VIO,3.2,9,{halo:0});g.boxes.push({a:[-300,-4,-70],b:[300,0,300],climb:false,t:'lantai'});
 g.boxes.push({a:[-60,-5,-72],b:[60,12,-69],climb:false});for(const[x,z,w,d]of[[-36.5,10,1,130],[36.5,10,1,130],[0,45,80,1]])g.boxes.push({a:[x-w/2,0,z-d/2],b:[x+w/2,14,z+d/2],climb:false});
