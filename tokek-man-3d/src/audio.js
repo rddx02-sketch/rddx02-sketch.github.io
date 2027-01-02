@@ -66,7 +66,7 @@ case'rev0':O({t:'sawtooth',f:48,f2:190,d:.62,a:.05,g:.20,lp:1100});O({t:'square'
 case'tk':{const n=o.n||1;this.croak?this.croak(t,150+n*26,.07,.34*v,70,[700+n*90,1900+n*120],26):0;O({t:'triangle',f:[0,392,440,494,587,659,784,988][n],d:.16,g:.16,lp:3200});O({t:'sine',f:[0,392,440,494,587,659,784,988][n]/2,d:.20,g:.14});break}
 case'rtalk':O({t:'sine',f:988,d:.30,a:.004,g:.060});O({t:'sine',f:784,d:.42,a:.004,g:.060,w:.17});for(let i=0;i<4;i++)O({t:'square',f:300+R()*260,d:.05,g:.018,lp:1500,w:.36+i*.085});break;
 case'beat':O({t:'sine',f:62,f2:40,d:.16,a:.006,g:.9});O({t:'sine',f:54,f2:36,d:.18,a:.006,g:.6,w:.19});break;
-case'drip':O({t:'sine',f:1250,f2:640,d:.10,a:.002,g:.20});break;
+case'up':O({f:64,f2:118,d:.22,g:.42});N({t:'bandpass',f:2300,q:2.4,d:.035,g:.34});N({t:'bandpass',f:1500,q:2,d:.03,g:.22,w:.055});O({t:'sawtooth',f:100,d:.55,a:.06,g:.045,lp:1100});break;case'beep':O({t:'sine',f:980,d:.11,a:.004,g:.085});break;case'drip':O({t:'sine',f:1250,f2:640,d:.10,a:.002,g:.20});break;
 case'tick':this.croak?this.croak(t,210,.045,.22*v,80,[900,2300],20):O({t:'square',f:900,d:.03,g:.06});break;
 case'slip':N({f:1750,f2:1250,q:5,d:1.15,a:.06,g:.15});N({f:2600,f2:1900,q:6,d:1.0,a:.06,g:.07});break;
 case'skid':N({f:1500,f2:850,q:3.2,d:1.9,a:.1,g:.38});N({f:2300,f2:1300,q:4,d:1.7,a:.1,g:.20});break;
