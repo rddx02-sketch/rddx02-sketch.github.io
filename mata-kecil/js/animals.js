@@ -1,5 +1,5 @@
 // Semua tokoh hewan dibangun dari kode, jadi bentuknya selalu sama di game dan di lembar karakter.
-import * as T from '../vendor/three.min.js?v=4';
+import * as T from '../vendor/three.min.js?v=5';
 const M={};export const mat=(c,o={})=>{const k=c+JSON.stringify(o);return M[k]||(M[k]=new T.MeshStandardMaterial({color:c,roughness:.55,metalness:0,...o}))};
 const sp=(r,c,o,s=18)=>new T.Mesh(new T.SphereGeometry(r,s,Math.round(s*.7)),typeof c=='object'?c:mat(c,o));
 const at=(m,x,y,z,sx=1,sy=sx,sz=sx)=>{m.position.set(x,y,z);m.scale.set(sx,sy,sz);return m};

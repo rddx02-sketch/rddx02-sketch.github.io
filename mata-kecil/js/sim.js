@@ -1,5 +1,5 @@
 // Mesin aturan murni: tanpa DOM, tanpa grafis. Jalan di browser, Node, dan nantinya di server Colyseus.
-import {SOLIDS,SWIM,isPit,onBridge,ZONES,LINKS,P,SPEC,CHAIN,FOOD,SECRETS,QT,KINDS,WORLD,TRADERS,FOG,phy} from './data.js?v=4';import {bedH} from './tubuh.js?v=4';
+import {SOLIDS,SWIM,isPit,onBridge,ZONES,LINKS,P,SPEC,CHAIN,FOOD,SECRETS,QT,KINDS,WORLD,TRADERS,FOG,phy} from './data.js?v=5';import {bedH} from './tubuh.js?v=5';import {Malam} from './malam.js?v=5';
 export const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const H=Math.hypot,cl=(v,a,b)=>v<a?a:v>b?b:v;
 export const dist=(a,b)=>H(a.x-b[0],a.y-b[1],a.z-b[2]);
@@ -16,25 +16,26 @@ export function guide(a,t){const m=modeOf(a),za=zoneOf(a.x,a.z,m),zb=zoneOf(t[0]
  return off?[lx,ly,lz-(m=='s'?1.6:3.2)*dir]:[lx,ly,lz+(m=='s'?2:4)*dir]}
 export class Sim{
  constructor(seed,kind,save={}){this.r=rng(seed);this.t=0;this.ev=[];this.coinsGot=0;
-  this.p=this.actor(kind,SPEC[kind].start);Object.assign(this.p,{hp:3,level:1,xp:0,stage:0,step:0,prog:0,branch:null,inv:{},coins:0,hat:null,inv0:0,skillT:0,cd:0,hold:0,carry:null,safe:0,aware:0,tele:null,hazT:5,faints:0,skills:0,hurts:0,questDone:0,fogN:0,br:1},save);
+  this.p=this.actor(kind,SPEC[kind].start);Object.assign(this.p,{hp:3,level:1,xp:0,stage:0,step:0,prog:0,branch:null,inv:{},coins:0,hat:null,inv0:0,skillT:0,cd:0,hold:0,carry:null,safe:0,aware:0,tele:null,hazT:5,faints:0,skills:0,hurts:0,questDone:0,fogN:0,br:1,cer:0,gigitSari:0},save);
   this.sec={...SECRETS[Math.floor(this.r()*3)],prog:0};
   if(save.stage>0||save.step>0){const c=kind=='ikan'?[10,-3,22]:kind=='semut'?(save.step<2?SPEC.semut.start:save.step<4?[-33,0,58.4]:[8.6,0,28.8]):[6,kind=='nyamuk'?2:4,31];[this.p.x,this.p.y,this.p.z]=c}
   this.food={};for(const k in FOOD)this.food[k]=FOOD[k].map((q,i)=>({i,x:q[0],y:q[1],z:q[2],bx:q[0],by:q[1],bz:q[2],on:1,rt:0}));
   this.coins=[];for(let i=0;i<14;i++)this.coins.push(this.coinAt());
   this.bots=KINDS.filter(k=>k!=kind).map((k,i)=>{const b=this.actor(k,k=='ikan'?[8,-3,22]:k=='semut'?[9.8,0,28.6]:[7+i*2,2,30]);b.stage=2;b.level=6;b.name={nyamuk:'Kwame',semut:'Hana',ikan:'Diego',capung:'Ayu'}[k];b.bot=1;b.tg=null;b.w=0;b.say=null;return b});
+  this.st=null;if(kind=='nyamuk'&&(this.p.cer||0)<5)this.st=new Malam(this,this.p.cer||0,this.p.gigitSari||0);
   this.lele={x:-20,y:-3.6,z:22,dir:1,cool:0};this.q=null;this.score=0}
  actor(kind,p){return{kind,x:p[0],y:p[1],z:p[2],vx:0,vy:0,vz:0,yaw:0,stage:0,climb:0,moving:0}}
  coinAt(){const r=this.r;const k=this.p.kind;if(k=='ikan'){const s=SWIM[1+Math.floor(r()*3)];return{x:s.x0+1+r()*(s.x1-s.x0-2),y:-4.6+r()*2.6,z:s.z0+.6+r()*(s.z1-s.z0-1.2),on:1}}
   for(let i=0;i<60;i++){const an=k=='semut',ga=an&&(this.p.step>=2||this.p.questDone),x=an?(ga?-38+r()*9:12.2+r()*11):-50+r()*100,z=an?(ga?54+r()*9:-15+r()*5.8):12+r()*64;if(an&&!ga){if(SOLIDS.some(s=>s.y0>=9&&s.y0<12&&x>s.x0-.2&&x<s.x1+.2&&z>s.z0-.2&&z<s.z1+.2))continue;return{x,y:9.14,z,on:1}}if(isPit(x,z)||SOLIDS.some(s=>x>s.x0-1&&x<s.x1+1&&z>s.z0-1&&z<s.z1+1))continue;return{x,y:an?.14:1.5+r()*5,z,on:1}}return{x:-4,y:.5,z:32,on:1}}
  emit(t,d){this.ev.push({t,d})}
- mission(){return CHAIN[this.p.kind][this.p.step]||null}
+ mission(){return this.st?null: CHAIN[this.p.kind][this.p.step]||null}
  // ---- gerak ----
  move(a,ix,iy,iz,dt,mul=1){const m=modeOf(a),F=phy(a),sp=F.sp*mul*(a.branch=='cepat'?1.2:1);const k=1-Math.exp(-dt*(m=='w'?12:6));
   a.vx+=(ix*sp-a.vx)*k;a.vz+=(iz*sp-a.vz)*k;a.vy+=(iy*sp*.75-a.vy)*k;let nx=a.x+a.vx*dt,nz=a.z+a.vz*dt,ny=a.y+a.vy*dt;a.climb=0;
   a.moving=H(a.vx,a.vz);if(a.moving>F.sp*.05){const ty=Math.atan2(a.vx,a.vz);let d=ty-a.yaw;d=Math.atan2(Math.sin(d),Math.cos(d));a.yaw+=d*Math.min(1,dt*9)}
   if(m=='s'){const reg=(a.kind=='nyamuk')?[SWIM[0]]:a.kind=='capung'?[SWIM[3]]:SWIM.slice(1);const inn=(x,z)=>reg.find(r=>x>=r.x0&&x<=r.x1&&z>=r.z0&&z<=r.z1);
    if(!inn(nx,nz)){if(inn(nx,a.z)){nz=a.z;a.vz=0}else if(inn(a.x,nz)){nx=a.x;a.vx=0}else{nx=a.x;nz=a.z;if(!inn(nx,nz)){const r=reg[0];nx=cl(nx,r.x0,r.x1);nz=cl(nz,r.z0,r.z1)}}}
-   const r=inn(nx,nz)||reg[0];a.x=nx;a.z=nz;a.y=cl(ny,r.y0,r.y1);return}
+   const r=inn(nx,nz)||reg[0];a.x=nx;a.z=nz;a.y=cl(ny,this.st&&a===this.p?.3:r.y0,this.st&&a===this.p?Math.min(r.y1,this.st.top):r.y1);return}
   nx=cl(nx,WORLD.x0+1,WORLD.x1-1);nz=cl(nz,WORLD.z0+.5,WORLD.z1-1.6);const R=F.R,hh=R*2;
   const hit=(x,y,z)=>{for(const s of SOLIDS)if(y<s.y1-.004&&y+hh>s.y0&&x>s.x0-R&&x<s.x1+R&&z>s.z0-R&&z<s.z1+R&&(!s.r||H(x-s.cx,z-s.cz)<s.r+R))return s;return null};
   if(m=='w'){const pit=(x,z)=>isPit(x,z)&&!onBridge(x,z);
@@ -42,7 +43,7 @@ export class Sim{
    const s=hit(nx,a.y,nz);if(s){const want=H(ix,iz);if(!s.wall&&!s.nc&&want>.15){a.y=Math.min(s.y1,a.y+dt*F.sp*.85*want);a.climb=1;if(a.y<s.y1-.004){nx=a.x;nz=a.z}}else if(!hit(nx,a.y,a.z)){nz=a.z}else if(!hit(a.x,a.y,nz)){nx=a.x}else if(s.r){const d=H(a.x-s.cx,a.z-s.cz)||1,tx=-(a.z-s.cz)/d,tz=(a.x-s.cx)/d,v=(a.vx*tx+a.vz*tz)*dt;nx=a.x+tx*v;nz=a.z+tz*v;const e=H(nx-s.cx,nz-s.cz)||1,k=Math.max(1,(s.r+R+.002)/e);nx=s.cx+(nx-s.cx)*k;nz=s.cz+(nz-s.cz)*k}else{nx=a.x;nz=a.z}}
    let g=onBridge(nx,nz)?.5:0;for(const q of SOLIDS)if(!q.wall&&!q.nc&&a.y>=q.y1-.006&&nx>q.x0-R&&nx<q.x1+R&&nz>q.z0-R&&nz<q.z1+R&&(!q.r||H(nx-q.cx,nz-q.cz)<q.r+R))g=Math.max(g,q.y1);
    if(!a.climb){if(a.y>g+.004){a.y=Math.max(g,a.y-dt*Math.max(1.6,F.sp*1.3));a.climb=-1}else a.y=g}a.x=nx;a.z=nz;return}
-  const inH=nz<11&&nx>-41&&nx<25,fl=Math.max(isPit(nx,nz)&&!onBridge(nx,nz)?-.97+R*2:onBridge(nx,nz)?.5+R:R,bedH(nx,nz)+R*.6);ny=Math.min(Math.max(ny,fl),inH?23.4:34);
+  const inH=nz<11&&nx>-41&&nx<25,fl=Math.max(isPit(nx,nz)&&!onBridge(nx,nz)?-.97+R*2:onBridge(nx,nz)?.5+R:R,bedH(nx,nz,this.isi)+R*.6);ny=Math.min(Math.max(ny,fl),inH?23.4:34);
   if(hit(nx,ny,nz)){if(!hit(nx,a.y,nz))ny=a.y;else if(!hit(nx,ny,a.z)){nz=a.z;a.vz=0}else if(!hit(a.x,ny,nz)){nx=a.x;a.vx=0}else{const s=hit(nx,ny,nz);if(s.r){const d=H(nx-s.cx,nz-s.cz)||1;nx=s.cx+(nx-s.cx)/d*(s.r+R+.003);nz=s.cz+(nz-s.cz)/d*(s.r+R+.003);if(hit(nx,ny,nz)){nx=a.x;nz=a.z}}else{nx=a.x;nz=a.z;if(hit(nx,ny,nz))ny=a.y}}}
   a.x=nx;a.y=ny;a.z=nz}
  // kendali otomatis
@@ -53,7 +54,7 @@ export class Sim{
   a.stk=(a.stk||0)+dt;if(a.stk>.9){if(H(a.x-(a.lx??1e9),a.y-(a.ly??0),a.z-(a.lz??0))<F.sp*.12&&d>Math.max(stop,F.sp*.35)){a.esc=.7;a.es=this.r()<.5?1:-1}a.lx=a.x;a.ly=a.y;a.lz=a.z;a.stk=0}return 0}
  // ---- tujuan sekarang ----
  target(){const p=this.p,m=this.mission();const near=(L)=>{let b=null,bd=1e9;for(const f of L)if(f.on){const d=H(f.x-p.x,f.y-p.y,f.z-p.z);if(d<bd){bd=d;b=f}}return b&&[b.x,b.y,b.z]};
-  if(this.q)return this.q.id=='fog'?this.fTarget():this.qTarget();if(!m)return p.questDone&&this.contract?near(this.food[this.contract.k]):P.grate.map((v,i)=>p.kind=='ikan'?v:[50,p.kind=='semut'?0:4,16.5][i]);
+  if(this.st&&!this.q)return this.st.target();if(this.q)return this.q.id=='fog'?this.fTarget():this.qTarget();if(!m)return p.questDone&&this.contract?near(this.food[this.contract.k]):P.grate.map((v,i)=>p.kind=='ikan'?v:[50,p.kind=='semut'?0:4,16.5][i]);
   if(m.t=='collect'||m.t=='hunt')return near(this.food[m.k]);if(m.t=='deliver')return p.carry?m.to:near(this.food[m.k]);if(m.t=='goto')return m.to;if(m.t=='rings')return m.pts[p.prog];
   if(m.t=='bite')return BITE[p.prog%3];if(m.t=='trade')return this.mk();return null}
  mk(){const M=P.market;return this.p.kind=='ikan'?[M[0],-1.5,25]:this.p.kind=='semut'?[M[0],0,M[2]+.3]:[M[0],.7,M[2]+.2]}
@@ -62,16 +63,17 @@ export class Sim{
  done(){const p=this.p,m=this.mission();p.prog=0;p.step++;p.coins+=8;this.emit('mission',m);if(m.evo&&p.stage<m.evo){p.stage=m.evo;p.hp=3;p.carry=null;
    if(m.evo==1&&p.kind=='nyamuk'){p.x=17;p.y=10.2;p.z=-28}if(m.evo==1&&p.kind=='capung'){p.x=29;p.y=1.2;p.z=52}this.emit('evolve',p.stage)}this.xp(88)}
  tick(n=1){const p=this.p,m=this.mission();p.prog+=n;this.emit('prog',p.prog);if(p.prog>=m.n)this.done()}
- hurt(src){const p=this.p;if(p.safe>0)return;p.hp--;p.hurts++;p.safe=2.5;p.carry=null;p.hold=0;this.emit('hurt',src);if(this.q)this.q.hurt++;
+ hurt(src){const p=this.p;if(this.st&&!this.q)return this.st.hurt(src);if(p.safe>0)return;p.hp--;p.hurts++;p.safe=2.5;p.carry=null;p.hold=0;this.emit('hurt',src);if(this.q)this.q.hurt++;
   if(p.hp<=0){p.faints++;p.hp=3;p.safe=4;const m=modeOf(p);const c=this.q?.id=='fog'?FOG[p.kind].home:m=='s'?(p.kind=='nyamuk'?SPEC.nyamuk.start:p.kind=='capung'?SPEC.capung.start:this.q?[40,-3,22]:[-52,-3,22]):m=='w'?(this.q?[49.8,0,16]:p.z<10.5?SPEC.semut.start:p.x<-20?[-33.4,0,58.6]:[8.8,0,28.8]):this.q?[44,6,15]:p.z<10.5?[6,8,-1]:[6,4,31];[p.x,p.y,p.z]=c;p.vx=p.vy=p.vz=0;this.emit('faint')}}
  skill(){const p=this.p;if(p.cd>0)return 0;p.cd=5;p.skillT=p.kind=='nyamuk'?4:p.kind=='semut'?4:.55;p.skills++;if(this.sec.id=='jahil')this.sec.prog++;
   if(p.kind=='ikan'||p.kind=='capung'){const s=p.kind=='ikan'?15:28;p.vx=Math.sin(p.yaw)*s;p.vz=Math.cos(p.yaw)*s}this.emit('skill',p.kind);return 1}
  trade(i){const p=this.p,o=TRADERS[i];if((p.inv[o.want]||0)<o.wn)return 0;p.inv[o.want]-=o.wn;this.give(o.give,o.gn);this.emit('trade',o);const m=this.mission();if(m&&m.t=='trade')this.done();return 1}
- nearMarket(){return!this.p.ride&&dist(this.p,this.mk())<{ikan:3.4,semut:1.5,nyamuk:2.6,capung:3.4}[this.p.kind]}
- canFog(){return!this.q&&!!this.p.questDone}
- canQuest(){return!this.q&&this.p.step>=CHAIN[this.p.kind].length&&!this.p.questDone}
+ nearMarket(){return!this.st&&!this.p.ride&&dist(this.p,this.mk())<{ikan:3.4,semut:1.5,nyamuk:2.6,capung:3.4}[this.p.kind]}
+ get isi(){const D=this.st&&this.st.D;return!(D&&D.st!='tidur')}
+ canFog(){return!this.st&&!this.q&&!!this.p.questDone}
+ canQuest(){return!this.st&&!this.q&&this.p.step>=CHAIN[this.p.kind].length&&!this.p.questDone}
  // ---- langkah utama ----
- step(dt,i){const p=this.p;this.t+=dt;p.cd=Math.max(0,p.cd-dt);p.skillT=Math.max(0,p.skillT-dt);p.safe=Math.max(0,p.safe-dt);
+ step(dt,i){const p=this.p;this.t+=dt;p.cd=Math.max(0,p.cd-dt);p.skillT=Math.max(0,p.skillT-dt);p.safe=Math.max(0,p.safe-dt);if(this.st&&!this.q)return this.st.step(dt,i);
   if(i.skill)this.skill();let mul=p.skillT>0?(p.kind=='semut'?2:p.kind=='nyamuk'?1:2.2):1;if(p.carry&&p.kind=='semut')mul*=.82;
   if(p.ride)return this.rideStep(dt);{const tg=this.target();if(tg&&!i.pilot){const d=dist(p,tg),g=phy(p).pick*5;if(d<g&&modeOf(p)!='w')mul*=.34+.66*d/g}}
   if(i.pilot)this.pilot(p,i.pilot,dt,mul*(i.sp||1),i.stop??.5);else this.move(p,i.mx||0,i.my||0,i.mz||0,dt,mul);
@@ -114,7 +116,7 @@ export class Sim{
  finish(){const q=this.q,p=this.p;const s=this.sec,ok=s.id=='mulus'?q.hurt==0:s.prog>=s.n;const stars=1+(q.over==0?1:0)+(q.hurt<=1?1:0);const coin=25+stars*5+(ok?20:0);p.coins+=coin;p.questDone=1;p.stage=3;this.q=null;this.newContract();this.xp(150);
   this.emit('win',{stars,coin,ok,secret:s,time:q.T,bots:this.bots.map(b=>({n:b.name,k:b.kind,s:SECRETS[Math.floor(this.r()*3)],ok:this.r()<.5}))});this.sec={...SECRETS[Math.floor(this.r()*3)],prog:0}}
  // ---- tumpangan Kak Pipit: hewan kecil tidak perlu berjalan berjam-jam ----
- canRide(){const p=this.p,t=this.target();if(!t||p.ride||modeOf(p)=='s'||p.kind=='capung'||this.q?.id=='fog'||p.carry)return false;return H(t[0]-p.x,t[2]-p.z)>(p.kind=='semut'?11:30)}
+ canRide(){if(this.st)return false;const p=this.p,t=this.target();if(!t||p.ride||modeOf(p)=='s'||p.kind=='capung'||this.q?.id=='fog'||p.carry)return false;return H(t[0]-p.x,t[2]-p.z)>(p.kind=='semut'?11:30)}
  ride(t){const p=this.p,pt=[[p.x,p.y,p.z]],za=zoneOf(p.x,p.z,'f'),zb=zoneOf(t[0],t[2],'f'),door={dapur:[[7,12,2],[7,12,16]],kamar:[[-26,13.5,4],[-26,13.5,16]],mandi:[[6,12,-22],[6,12,-10],[7,12,2],[7,12,16]]};const out=z=>!door[z];
   if(door[za])pt.push(...door[za]);if(out(za)||za!=zb){const a=pt.at(-1),e=door[zb]?door[zb].at(-1):t,d=H(a[0]-e[0],a[2]-e[2]);if(d>8)pt.push([a[0]+(e[0]-a[0])*.35,Math.min(30,8+d*.22),a[2]+(e[2]-a[2])*.35],[a[0]+(e[0]-a[0])*.7,Math.min(24,7+d*.16),a[2]+(e[2]-a[2])*.7])}
   if(door[zb]&&za!=zb)pt.push(...[...door[zb]].reverse());const s=p.kind=='semut'?.35:.8;pt.push([t[0]+s*.6,p.kind=='semut'?t[1]:t[1]+.3,t[2]+(p.kind=='semut'&&t[1]>8.9?.7:-s)]);let L=0;const c=[0];for(let i=1;i<pt.length;i++)c.push(L+=H(pt[i][0]-pt[i-1][0],pt[i][1]-pt[i-1][1],pt[i][2]-pt[i-1][2]));p.ride={pt,c,L,t:0,T:Math.max(2.4,Math.min(6.5,L/17)),yaw:p.yaw};p.tele=null;p.vx=p.vy=p.vz=0;this.emit('ride')}
@@ -147,4 +149,5 @@ export class Sim{
  fFinish(){const q=this.q,p=this.p,s=this.sec,ok=s.id=='mulus'?q.hurt==0:s.prog>=s.n;const stars=1+(q.saved>=5?1:0)+(q.saved>=6&&q.friend!=1&&q.hurt<=1?1:0);const coin=30+stars*8+q.N*4+(ok?20:0);p.coins+=coin;p.fogN=(p.fogN||0)+1;this.bots.forEach(b=>b.trap=0);this.q=null;p.hold=0;this.xp(150);this.emit('winFog',{stars,coin,ok,secret:s,time:q.T,saved:q.saved,N:q.N,first:p.fogN==1,friend:q.friend==2&&q.tb.name});this.sec={...SECRETS[Math.floor(this.r()*3)],prog:0}}
 }
 const bp=(x,z)=>[x,bedH(x,z)+.03,z];
-export const BITE=[bp(-31,-22.65),bp(-22.7,-24.2),bp(-34.6,-24.5)];
+// pipi, lengan kanan, betis kiri
+export const BITE=[bp(-35.7,-26.1),bp(-28.7,-28.1),bp(-23,-24.2)];

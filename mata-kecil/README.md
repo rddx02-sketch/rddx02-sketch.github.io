@@ -1,6 +1,6 @@
 # Mata Kecil: Jakarta
 
-Petualangan 3D dari mata nyamuk, semut, ikan cere, dan capung di sebuah rumah di Jakarta.
+Petualangan 3D dari mata nyamuk, semut, ikan cere, dan capung di sebuah rumah modern di Jakarta.
 
 **Main: https://rddx02-sketch.github.io/mata-kecil/** (HP atau laptop, tanpa pasang aplikasi)
 

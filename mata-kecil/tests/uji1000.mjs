@@ -1,7 +1,7 @@
 // 1000 permainan penuh oleh pemain buatan dengan kemampuan acak. node tests/uji1000.mjs [n]
 import {Sim,rng,dist,modeOf,BITE} from '../js/sim.js';import {FOG,KINDS,CHAIN,TRADERS,SPEC} from '../js/data.js';
 const q0=q=>q.phase+' teman '+q.friend;const N=+process.argv[2]||1000,res=[],stuck={};const dt=1/20;
-for(let g=0;g<N;g++){const kind=KINDS[g%4],r=rng(g*7+5),sk=.35+r()*.65,S=new Sim(g+1,kind),p=S.p;let t=0,steps=[],last=0,ls=0,ev=null,dodge=null;let won=null,err=null,idle=0;
+for(let g=0;g<N;g++){const kind=KINDS[g%4],r=rng(g*7+5),sk=.35+r()*.65,S=new Sim(g+1,kind,kind=='nyamuk'?{cer:5,step:5,stage:2,level:5}:{}),p=S.p;let t=0,steps=[],last=0,ls=0,ev=null,dodge=null;let won=null,err=null,idle=0;
  try{while(t<1500&&!won){t+=dt;const i={sp:.6+.4*sk,stop:.4};let tg=S.target();
   // pemain manusia kadang berhenti berpikir
   if(idle>0){idle-=dt}else if(r()<dt*.05*(1.3-sk))idle=.5+r()*2;

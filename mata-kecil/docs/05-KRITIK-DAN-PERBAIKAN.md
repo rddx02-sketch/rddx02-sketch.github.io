@@ -62,3 +62,10 @@ Setiap bingkai diperiksa selama keempat hewan menamatkan kedua quest, ditambah k
 - Lima misi awal tiap hewan masih mudah. Tantangan baru terasa di Malam Fogging.
 - Jentik dan nimfa belum realistis.
 - Peta baru rumah, teras, got, dan taman; kota Jakarta masih latar.
+
+## Kritik pemain: membosankan dan terlalu kampung (2 Januari 2027)
+- **Alur kosong:** daftar tugas nyamuk diganti lima adegan dengan ancaman, kejutan, dan pilihan yang berakibat. Perjalanan kosong antarruangan dipotong seperti film.
+- **Manusia pasif:** Pak Darto sekarang bangun, melihat, mengejar, mengayun raket, kelelahan, dan merusak rumahnya sendiri.
+- **Tampilan kampung:** rumah, perabot, pagar, kedai, tetangga, cakrawala, huruf, dan warna antarmuka diganti menjadi Jakarta modern.
+- **Uji:** 200 permainan cerita oleh pemain buatan, semua tamat (`node tests/uji-malam.mjs`). Ini menguji apakah cerita bisa diselesaikan, bukan apakah seru.
+- **Belum:** semut, ikan, dan capung masih memakai misi lama.

@@ -1,13 +1,14 @@
 # Cerita
 
 ## Premis
-Di rumah Pak Darto, di sebuah gang Jakarta, ribuan nyawa kecil hidup tanpa pernah saling menyapa. Mereka dimangsa, diusir, diinjak. Hujan pertama membawa sampah ke saringan got, air berhenti, dan semua rumah mereka terancam. Untuk pertama kalinya, pemangsa dan mangsa harus percaya satu sama lain.
+Di rumah Pak Darto, sebuah rumah modern di tepi taman kota Jakarta, ribuan nyawa kecil hidup tanpa pernah saling menyapa. Mereka dimangsa, diusir, diinjak. Hujan pertama membawa sampah ke saringan got, air berhenti, dan semua rumah mereka terancam. Untuk pertama kalinya, pemangsa dan mangsa harus percaya satu sama lain.
 
 **Tema:** yang kecil tidak berarti tidak penting. **Nada:** hangat, lucu, kadang tegang, tidak menggurui.
 
 ## Manusia
-- **Pak Darto (55)**: sopir pensiun, tidurnya pulas.
-- **Sari (8)**: cucunya, satu-satunya yang melihat. Buku catatannya menjadi bingkai cerita.
+- **Pak Darto (47)**: ayah Sari, bekerja dari rumah, kurang tidur, selalu salah bicara ke speaker pintarnya.
+- **Nona**: speaker pintar rumah. Selalu patuh, jarang benar.
+- **Sari (8)**: putrinya, satu-satunya yang melihat. Buku catatannya menjadi bingkai cerita.
 - **Pak RT (58)**: baik hati, tetapi kantong sampah warga berakhir di got.
 
 ## Busur tiap tokoh
@@ -23,3 +24,14 @@ Di rumah Pak Darto, di sebuah gang Jakarta, ribuan nyawa kecil hidup tanpa perna
 4. **Selamatkan Muara**: mengikuti arus sampai Muara Angke, menemukan pipa limbah, dan membuat manusia akhirnya menengok ke bawah lewat buku Sari.
 
 **Penutup:** Sari membacakan bukunya di depan kelas. Judulnya: *Mata Kecil*.
+
+## Cerita nyamuk: Perang Malam (sudah bisa dimainkan)
+| Adegan | Isi | Taruhan |
+|---|---|---|
+| 1. Air Surut | Bathtub dikuras. Makan dan tumbuh sebelum tersedot pusaran | Saudara-saudaramu hilang satu per satu |
+| 2. Perang Malam | Mengisap Pak Darto sampai ia bangun dan memburumu dengan raket listrik. Lepas tepat waktu, ia menampar dirinya sendiri | Nging terkurung di bawah gelas |
+| 3. Sari | Nging hampir mati. Gigit Sari, atau cari nektar | Pilihan pemain |
+| 4. Akibat | Digigit: Sari demam berdarah dan fogging datang. Tidak: berburu nektar di dinding tempat cicak merayap | Akibat pilihan |
+| 5. Menebus | Menuntun Pak Darto dan raketnya ke ember penuh jentik | Ember menetas dalam 150 detik |
+
+Dua penutup berbeda. Aturannya ada di `js/malam.js`, tampilannya di `js/panggung.js`.

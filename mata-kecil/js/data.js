@@ -38,7 +38,7 @@ export const ITEMS={gula:['Gula','Sugar','#fff3d6'],embun:['Embun','Dew','#9fe3f
 export const SPEC={
  nyamuk:{name:['Nyamuk','Mosquito'],hero:['Nyi Ngung','Nyi Ngung'],role:['Penyusup senyap','Silent infiltrator'],sense:['Melihat panas tubuh','Sees body heat'],skill:['Senyap','Hush'],
   item:'embun',start:[18,4.6,-28],stages:[['Jentik','Larva'],['Nyamuk muda','Young mosquito'],['Nyamuk dewasa','Adult'],['Sesepuh Malam','Night Elder']],
-  intro:['Kamu lahir di bak mandi yang lupa dikuras. Dunia ini berdinding keramik, dan langitnya sebuah gayung.','You hatch in a bathtub nobody drained. Your world has ceramic walls, and its sky is a water scoop.'],
+  intro:['Kamu lahir di bathtub yang airnya lupa dibuang. Dunia ini berdinding keramik, dan langitnya lampu LED.','You hatch in a bathtub nobody drained. Your world has ceramic walls, and its sky is an LED lamp.'],
   fact:['Hanya nyamuk betina yang menggigit: ia butuh protein darah untuk telurnya. Menguras dan menutup bak air memutus siklus DBD.','Only female mosquitoes bite: they need blood protein for eggs. Draining and covering water tubs breaks the dengue cycle.']},
  semut:{name:['Semut','Ant'],hero:['Mandor Rang','Foreman Rang'],role:['Pengangkut perkasa','Mighty hauler'],sense:['Mencium jejak','Smells trails'],skill:['Jejak Bau','Scent Trail'],
   item:'gula',start:[15.2,9,-11.6],stages:[['Pekerja','Worker'],['Pengangkut','Hauler'],['Prajurit','Soldier'],['Mandor Koloni','Colony Foreman']],
@@ -54,7 +54,7 @@ export const SPEC={
   fact:['Capung adalah salah satu pemburu terbaik di alam: sebagian besar sergapannya berhasil. Kehadirannya sering menandakan air yang cukup bersih.','Dragonflies are among nature\'s best hunters: most of their ambushes succeed. They often signal reasonably clean water.']}};
 // t: collect | hunt | goto | bite | deliver | rings | trade
 export const CHAIN={
- nyamuk:[{t:'collect',k:'mikroba',n:12,evo:1,x:['Makan plankton di bak','Eat plankton in the tub'],h:['Awas bayangan gayung!','Watch for the scoop\'s shadow!']},
+ nyamuk:[{t:'collect',k:'mikroba',n:12,evo:1,x:['Makan plankton di bak','Eat plankton in the tub'],h:['Awas bayangan spons!','Watch for the sponge\'s shadow!']},
   {t:'goto',to:[-26,10,-6],x:['Terbang ke kamar Pak Darto','Fly to Pak Darto\'s bedroom'],h:['Tombol ▲▼ untuk naik turun','Use ▲▼ to rise and sink']},
   {t:'bite',n:5,evo:2,x:['Hinggap dan isap di titik panas','Land and sip at the hot spots'],h:['Tahan AKSI. Lepas sebelum dia sadar!','Hold ACT. Let go before he notices!']},
   {t:'collect',k:'embun',n:7,x:['Kumpulkan embun di taman','Gather dew in the garden'],h:['Keluar lewat jendela kamar','Leave through the bedroom window']},
@@ -62,7 +62,7 @@ export const CHAIN={
  semut:[{t:'deliver',k:'gula',n:5,to:P.nest,evo:1,x:['Angkut gula ke sarang','Haul sugar to the nest'],h:['Butiran besar di meja dapur. Awas jari!','Big grains on the counter. Mind the fingers!']},
   {t:'goto',to:[22.9,10.8,-9.9],x:['Panjat toples gula','Climb the sugar jar'],h:['Jalan ke arah kaca, kamu akan memanjat','Walk into the glass and you will climb']},
   {t:'deliver',k:'remah',n:4,to:[-33.5,0,59],evo:2,x:['Selamatkan remah roti dari taman','Rescue bread crumbs from the garden'],h:['Jauh? Panggil Kak Pipit!','Too far? Call Kak Pipit!']},
-  {t:'collect',k:'logam',n:6,x:['Cari kepingan logam','Find metal bits'],h:['Kilaunya di sekitar gerobak','They glint around the food cart']},
+  {t:'collect',k:'logam',n:6,x:['Cari kepingan logam','Find metal bits'],h:['Kilaunya di sekitar kedai kopi','They glint around the coffee trailer']},
   {t:'trade',n:1,x:['Barter di Pasar Bawah Jembatan','Barter at the Under-Bridge Market'],h:['Gulamu laris di sana','Your sugar sells well there']}],
  ikan:[{t:'collect',k:'jentik',n:12,evo:1,x:['Makan jentik di got','Eat larvae in the gutter'],h:['Lele tua berpatroli. Jaga jarak!','An old catfish patrols. Keep away!']},
   {t:'goto',to:[30,-3,52],x:['Cari terusan menuju kolam','Find the channel to the pond'],h:['Air lebih jernih di sana','The water is clearer there']},

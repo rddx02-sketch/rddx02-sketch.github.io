@@ -4,3 +4,4 @@
 - Arahan gambar tokoh: foto studio makro, satu subjek utuh, latar abu-abu polos, cahaya lembut, "slightly endearing hero character", tanpa teks. Serangga diminta tanpa sayap; sayap dibuat oleh game supaya bisa mengepak.
 - Arahan tekstur: seamless tileable, orthographic, even lighting, no shadows, no text.
 - Diperkecil dengan gltf-transform (quantize, WebP 1024).
+- Versi modern: 8 tekstur baru, panorama SCBD senja, Pak Darto baru, dan cicak (2 gambar acuan, 2 model 3D low_poly).
