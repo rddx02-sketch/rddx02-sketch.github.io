@@ -1,5 +1,5 @@
 // Kota Gulita: the city of mission one, built from photo materials
-import * as THREE from 'three';import {Geo,Solid} from './geo.js';import {wmat,glow,U,FOGP} from './wmat.js';import {rsignTex} from './road.js';import {stallStatic} from './warung.js';import {arusStatic} from './arus.js';
+import * as THREE from 'three';import {Geo,Solid} from './geo.js';import {wmat,glow,U,FOGP} from './wmat.js';import {rsignTex} from './road.js';import {stallStatic,toiletStatic} from './warung.js';import {arusStatic} from './arus.js';
 const WARM=[1,.56,.22],COLD=[.55,.75,1],RED=[1,.10,.06];
 export async function loadMats(load,tier){const T={};const t=(n,f,srgb,rep=1)=>load(f).then(x=>{if(rep)x.wrapS=x.wrapT=THREE.RepeatWrapping;x.anisotropy=tier.aniso;if(srgb)x.colorSpace=THREE.SRGBColorSpace;T[n]=x});const big=tier.fac;
 await Promise.all([...['apt','tower'].flatMap(k=>[t(k,`tex/${k}_a_${big}.webp`,1),t(k+'N',`tex/${k}_n_${big}.webp`)]),...['shop','roof','wall','asphalt','cont','metal'].flatMap(k=>[t(k,`tex/${k}_a_1024.webp`,1),t(k+'N',`tex/${k}_n_1024.webp`)]),t('signs','tex/signs.webp',1,0),t('sky',`tex/sky_${tier.low?'lo':tier.sky||'hi'}.webp`,1,0)]);T.sky.wrapS=THREE.RepeatWrapping;const s=tier.ssr;
@@ -75,7 +75,7 @@ K.mast(8,30,143,15);K.post(-3.7,30,136.6,1,0,[1,.66,.32],30);K.post(19.5,30,135.
 // a walk beside the radio mast
 K.walk(1.1,130.6,1.1,146.2,33.55,{legs:[[.34,130.7,30],[1.86,130.7,30],[.34,146.1,30],[1.86,146.1,30],[.34,138.4,30],[1.86,138.4,30]]});
 // gutters that cannot hold the rain
-for(const q of[[-9.3,46,75.82,34.1,.30],[3.6,46,75.82,30,.26],[-7,34,47.84,20,.30],[-.2,37,9.16,24,.28],[14.6,34,41.2,20,.26],[8.8,37,108.6,26,.30],[-5.2,30,138.5,18,.26],[19.0,30,152.2,16,.28],[-12.35,13.2,194.35,.05,.24],[21,13.2,194.35,.05,.26]])K.spill(...q);
+for(const q of[[-9.3,46,75.82,34.1,.30],[3.6,46,75.82,30,.26],[-7,34,47.84,20,.30],[-.2,37,9.16,24,.28],[14.6,34,41.2,20,.26],[8.8,37,108.6,26,.30],[-5.2,30,138.5,18,.26],[19.0,30,152.2,16,.28],[-12.35,13.2,194.35,.05,.24],[21,13.2,194.35,.05,.26],[-4.65,46,75.80,22,.66],[-4.0,46,75.78,20,.78],[-3.35,46,75.80,23,.66]])K.spill(...q);
 // wires between roofs
 for(const[a,b]of[[[8,38,8.4],[13,35.5,22]],[[-7,35,40],[-15,35.5,49]],[[14,36,40],[2,35,49]],[[-8,46,76],[-13,36,67]],[[6,47,90],[13,39,98]],[[24,39,118],[18,32,129]]]){K.wire(a,b,1.2);K.wire([a[0]+.5,a[1]-.3,a[2]],[b[0]+.7,b[1]-.2,b[2]],1.5)}
 // street level
@@ -88,7 +88,7 @@ for(let x=-3;x<=3;x++)for(let z=-1;z<=6;z++){const X=x*33+16.5,Z=z*36+26;if(free
 g.boxes.push({a:[-215,-4,-230],b:[215,0,290],climb:false,t:'jalan'});
 // landing place for the motorbike
 for(const[x,z,a]of[[-6,172,1],[18,172,-1],[6,188,0]])K.post(x,0,z,a,a?0:-1,WARM,44);g.box('shop',8,0,199,54,13.5,9,{S:18,S2:13.5,st:3,col:1,top:'roof',tS:6});K.sign(1,2,5,194.3,5,2,{i:9,r:16});K.sign(3,15,5,194.3,5,2,{i:9,r:16});for(let i=-9;i<9;i++)g.quad('paint',[i*7,.02,180.2],[3.2,0,0],[0,0,-.18],{c:[.7,.7,.66]});
-stallStatic(g,K);arusStatic(g,K);
+stallStatic(g,K);toiletStatic(g,K);arusStatic(g,K);
 // small stalls in the streets below the roofs: a roof of cloth and one bulb each
 for(const[x,z,c]of[[-19.5,20,[.10,.24,.44]],[17.5,64,[.50,.20,.06]],[-22.5,92,[.42,.14,.10]],[33.5,126,[.10,.24,.44]],[-20.5,128,[.50,.20,.06]],[36,44,[.14,.34,.20]]]){for(const[a,b]of[[-1.5,-1.1],[1.5,-1.1],[-1.5,1.1],[1.5,1.1]])g.box('metal',x+a,0,z+b,.06,2.3,.06,{c:[.3,.3,.32],st:9});g.quad('linen',[x-1.8,2.25,z+1.4],[3.6,0,0],[0,.35,-2.8],{c,sa:3,sb:3,S:3});g.box('linen',x,0,z+.2,2.4,.85,.7,{c:[.34,.32,.28],st:2});g.box('glow',x,1.95,z,.10,.10,.10,{c:[1,.68,.34],st:9});K.light([x,1.8,z],[1,.62,.28],16,11,{halo:1.8,hk:.6})}
 const R=[];for(const x of[-82.5,-49.5,-16.5,49.5,82.5]){R.push({a:[x-2.2,-130],b:[x-2.2,280],n:16,v:13},{a:[x+2.2,280],b:[x+2.2,-130],n:16,v:12})}for(const z of[-10,62,170,206])R.push({a:[-200,z+2],b:[210,z+2],n:14,v:12},{a:[210,z+5.5],b:[-200,z+5.5],n:14,v:13});

@@ -12,6 +12,12 @@ Satu kota padam. Satu tokek terjaga. Patroli atap saat distrik pelabuhan padam, 
 
 **Tiga pilihan kekuatan:** sesudah atap pertama, sesudah menara radio, dan sebelum bos, pemain memilih satu dari tiga peningkatan.
 
+**Takkan Padam:** di babak terakhir melawan Penjaga Dermaga, Tokek Man dijatuhkan, teringat Kakek, lalu bangkit saat bagian akhir lagu tema dinyanyikan.
+
+## Sepuluh jejak dan buku sketsa
+
+Sepuluh tanda kaki jingga tersembunyi di atap, di jalan, dan di dermaga. Mata tokek menyorotnya menembus tembok. Tiap jejak membuka satu halaman buku sketsa di menu: Tokek Man, motornya, Kai-02, keempat mobil, dan kedua robot.
+
 ## Patroli malam
 
 Terbuka setelah Misi 1 tamat. Kota yang sama bebas dijelajahi, dengan tiga suar tiap malam: robot di atap, penjaga yang harus dilumpuhkan tanpa suara, cincin terbang, baterai untuk warung tenda, atau kucing oranye yang harus diantar pulang. Setiap malam susunannya berbeda.
@@ -25,6 +31,7 @@ Terbuka setelah Misi 1 tamat. Kota yang sama bebas dijelajahi, dengan tiga suar 
 | Hindar saat segitiga merah | Hindar | C |
 | Lompat, dua kali lompatan plasma, tahan melayang | Lompat | Spasi |
 | Ledakan sonar, tahan di dermaga untuk Sonar Penghancur | Sonar | Q |
+| Bilah besi: memutus serangan, meretakkan mata penjaga, menjatuhkan lampu | Bilah (mulai dari bioskop) | R |
 | Mata tokek: melihat robot menembus tembok dan arah tujuan | Mata | Tab |
 | Selip motor: tarik mundur sambil berbelok | Jempol kiri ke bawah | S sambil A atau D |
 | Dorongan plasma di motor | Pacu | Shift |
@@ -42,7 +49,8 @@ Petunjuk arah: denyut plasma jingga di kabel berlari ke tempat tujuan. Penanda w
 | `index.html`, `main.js` | Gim yang tayang |
 | `src/` | Kode sumber. Bangun ulang dengan `npm install` lalu `npm run build` |
 | `tex/`, `*.glb`, `*.bin`, `*.json`, `font/` | Tekstur, model 3D, gerakan, dan huruf |
-| `suara/` | "Tujuh Tokek": suara asli tujuh detik (MP3, M4A) dan video tegaknya untuk media sosial |
+| `suara/` | "Tujuh Tokek": suara asli tujuh detik (MP3, M4A) dan video tegaknya (`tujuh-tokek-tegak.mp4`); `padam.mp3`: potongan lagu "Takkan Padam" untuk babak terakhir |
+| `buku/` | Halaman buku sketsa, versi ringan dari `character-sheet/` |
 | `sampul.jpg`, `ikon.png`, `muat-*.webp` | Gambar saat tautan dibagikan, ikon, dan gambar halaman muat |
 
 Kredit pihak ketiga: three.js (lisensi MIT), huruf Anton dan Barlow Condensed (SIL Open Font License), gerakan tubuh dari CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu, didanai NSF EIA-0196217).
