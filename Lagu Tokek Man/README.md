@@ -7,6 +7,7 @@ Halaman dengar: https://rddx02-sketch.github.io/Lagu%20Tokek%20Man/
 | File | Isi |
 |---|---|
 | `Tokek-Man-Takkan-Padam.mp3` | Takkan Padam · Lagu tema resmi film Tokek Man · 3:30 |
+| `Tokek-Man-Urip-Iku-Urup.mp3` | Urip Iku Urup · Hidup Itu Menyala · Jawa, Indonesia, Inggris, Jepang · 2:36 |
 | `Tokek-Man-Alon-Alon-Pinggir-Jalan.mp3` | Alon-Alon (You're Not Alone) — Versi Pinggir Jalan · Pelan-Pelan · Indonesia, Jawa, Inggris, Jepang · 1:57 |
 | `Tokek-Man-Alon-Alon-Anak-12-Tahun.mp3` | Alon-Alon (You're Not Alone) — Versi Anak 12 Tahun · Pelan-Pelan · Indonesia, Jawa, Inggris, Jepang · 2:01 |
 | `Tokek-Man-Alon-Alon-Remaja-Serak.mp3` | Alon-Alon (You're Not Alone) — Versi Remaja Serak · Pelan-Pelan · Indonesia, Jawa, Inggris, Jepang · 2:17 |
@@ -24,6 +25,58 @@ Halaman dengar: https://rddx02-sketch.github.io/Lagu%20Tokek%20Man/
 ## Aturan nama file
 
 `Tokek-Man-<Judul>-<Versi>.mp3`, tanpa spasi.
+
+## Lirik: Urip Iku Urup
+
+```
+Kota ini gelap
+Aku pun pernah takut
+Tapi satu cahaya kecil
+Cukup untuk mulai
+
+Urip iku urup
+Rise up, rise up
+Jadilah cahaya
+Walau kecil, menyala
+Urip iku urup
+Rise up, rise up
+Gelap tak akan menang
+Selama kita menyala
+(TOKEK MAN!)
+
+Aku bukan yang terkuat
+Aku hanya tak berhenti
+Kalau kau jatuh malam ini
+Pegang tanganku, berdiri
+
+Urip iku urup
+Rise up, rise up
+Jadilah cahaya
+Walau kecil, menyala
+Urip iku urup
+Rise up, rise up
+Gelap tak akan menang
+Selama kita menyala
+(TOKEK MAN!)
+
+Hikari ni nare
+Be the light, be the light
+Ojo wedi, ojo wedi
+I'm by your side
+
+Urip iku urup
+Rise up, rise up
+Jadilah cahaya
+Walau kecil, menyala
+Urip iku urup
+Rise up, rise up
+Gelap tak akan menang
+Selama kita menyala
+(TOKEK MAN!)
+
+Urip iku urup
+Rise up
+```
 
 ## Lirik: Alon-Alon (You're Not Alone) — Versi Anak Ngamen
 
