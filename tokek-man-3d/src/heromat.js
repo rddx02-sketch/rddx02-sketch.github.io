@@ -22,11 +22,18 @@ float lq=dot(dl.color,vec3(.30,.59,.11));dl.color=mix(dl.color,vec3(lq),.30)/(1.
 #endif
 RE_Direct(dl,geometryPosition,geometryNormal,geometryViewDir,geometryClearcoatNormal,material,reflectedLight);}}
 // film rig that follows the camera: soft cold fill from above the lens and a teal kicker from behind
-{IncidentLight dl;dl.visible=true;dl.direction=normalize(vec3(.45,.75,.55));dl.color=vec3(.30,.36,.46)*uKey.x;RE_Direct(dl,geometryPosition,geometryNormal,geometryViewDir,geometryClearcoatNormal,material,reflectedLight);dl.direction=normalize(vec3(-.62,.55,-.52));dl.color=vec3(.42,.95,1.25)*uKey.y;RE_Direct(dl,geometryPosition,geometryNormal,geometryViewDir,geometryClearcoatNormal,material,reflectedLight);dl.direction=normalize(vec3(.80,.30,-.50));dl.color=vec3(1.25,.66,.30)*uKey.z;RE_Direct(dl,geometryPosition,geometryNormal,geometryViewDir,geometryClearcoatNormal,material,reflectedLight);}
+#ifdef FACE
+float rg=uRg;
+#else
+float rg=1.;
+#endif
+{IncidentLight dl;dl.visible=true;dl.direction=normalize(vec3(.45,.75,.55));dl.color=vec3(.30,.36,.46)*uKey.x*rg;RE_Direct(dl,geometryPosition,geometryNormal,geometryViewDir,geometryClearcoatNormal,material,reflectedLight);dl.direction=normalize(vec3(-.62,.55,-.52));dl.color=vec3(.42,.95,1.25)*uKey.y*rg;RE_Direct(dl,geometryPosition,geometryNormal,geometryViewDir,geometryClearcoatNormal,material,reflectedLight);dl.direction=normalize(vec3(.80,.30,-.50));dl.color=vec3(1.25,.66,.30)*uKey.z*rg;RE_Direct(dl,geometryPosition,geometryNormal,geometryViewDir,geometryClearcoatNormal,material,reflectedLight);}
 #ifdef FACE
 {IncidentLight dl;dl.visible=true;dl.direction=normalize(uFc.xyz);dl.color=vec3(1.,.85,.70)*uFc.w*FACE;RE_Direct(dl,geometryPosition,geometryNormal,geometryViewDir,geometryClearcoatNormal,material,reflectedLight);}
 #endif
 #endif`;
+// while he is played, seen from behind, the rig shines stronger than in the cut scenes: he must stand out on a phone in daylight
+export const rigG={value:1};
 // strength of the rig: fill, teal kicker, warm kicker
 // portrait light on the face: direction as seen from the camera, strength
 export const faceL={value:new THREE.Vector4(-.55,.40,.74,.5)};
@@ -37,10 +44,10 @@ const SKIN=()=>THREE.ShaderChunk.lights_physical_pars_fragment.replace('reflecte
 const CLOTH=k=>THREE.ShaderChunk.lights_physical_pars_fragment.replace('reflectedLight.directDiffuse += irradiance * BRDF_Lambert( material.diffuseColor );\n}',`reflectedLight.directDiffuse+=(irradiance+directLight.color*max(0.,-dot(geometryNormal,directLight.direction))*${k})*BRDF_Lambert(material.diffuseColor);\n}`);
 // kind: 'body' | 'head' (helmet) | 'face' | 'eye' | 'cloth' | 'cape' | 'bot' | 'plain';  o.ramp plasma colour, o.pl own brightness uniform, o.tint
 export function patchHero(m,kind='body',o={}){const head=kind=='head',skin=kind=='face',eye=kind=='eye',cloth=kind=='cloth'||kind=='cape',gpu=kind=='cape',bot=kind=='bot',R=RAMP[o.ramp||'fire'],pl=o.pl||plasma,old=m.onBeforeCompile,extra=o.extra||null;
-m.onBeforeCompile=(s,r)=>{old&&old.call(m,s,r);s.uniforms.uPl=pl;s.uniforms.uWet=wet;s.uniforms.uT=time;s.uniforms.uRim=rimC;s.uniforms.uLp=lampP;s.uniforms.uLc=lampC;s.uniforms.uKey=o.key||(bot?keyB:keyL);s.uniforms.uFc=faceL;if(!bot)s.fragmentShader='#define FACE '+(o.face??(skin?1.:head?.62:eye?.0:cloth?.22:.34)).toFixed(3)+'\n'+s.fragmentShader;if(extra)Object.assign(s.uniforms,extra);
+m.onBeforeCompile=(s,r)=>{old&&old.call(m,s,r);s.uniforms.uPl=pl;s.uniforms.uWet=wet;s.uniforms.uT=time;s.uniforms.uRim=rimC;s.uniforms.uLp=lampP;s.uniforms.uLc=lampC;s.uniforms.uKey=o.key||(bot?keyB:keyL);s.uniforms.uFc=faceL;s.uniforms.uRg=rigG;if(!bot)s.fragmentShader='#define FACE '+(o.face??(skin?1.:head?.62:eye?.0:cloth?.22:.34)).toFixed(3)+'\n'+s.fragmentShader;if(extra)Object.assign(s.uniforms,extra);
 if(!bot&&!o.ramp)s.uniforms.uWr=wear;if(eye)s.uniforms.uEye=eyeS;if(o.dt){s.uniforms.uDt=detail}if(gpu)s.uniforms.uEdge=edge;s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vBp;').replace('#include <project_vertex>',(gpu?'vBp=vec3(uv*vec2(1.6,1.2),0.);':'vBp=position;')+'\n#include <project_vertex>');
 s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
-uniform float uPl,uWet,uT${gpu?',uEdge':''}${bot||o.ramp?'':',uWr'};${eye?'uniform vec3 uEye;':''}${o.dt?'uniform sampler2D uDt;vec3 dT;':''}uniform vec3 uRim,uKey;uniform vec4 uFc;uniform vec4 uLp[${NL}];uniform vec3 uLc[${NL}];varying vec3 vBp;float pM,wS,mB;vec3 eyeC;${extra?'uniform float uHurt,uDis,uFd;':''}${bot&&extra?'uniform float uNo;uniform sampler2D uSt;float rS=0.;':''}
+uniform float uPl,uWet,uT${gpu?',uEdge':''}${bot||o.ramp?'':',uWr'};${eye?'uniform vec3 uEye;':''}${o.dt?'uniform sampler2D uDt;vec3 dT;':''}uniform vec3 uRim,uKey;uniform vec4 uFc;uniform float uRg;uniform vec4 uLp[${NL}];uniform vec3 uLc[${NL}];varying vec3 vBp;float pM,wS,mB;vec3 eyeC;${extra?'uniform float uHurt,uDis,uFd;':''}${bot&&extra?'uniform float uNo;uniform sampler2D uSt;float rS=0.;':''}
 float h21(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}
 float n21(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}
 float rivulet(vec3 p){vec2 q=vec2(atan(p.x,p.z+.03)*9.+p.x*14.,p.y);float a=n21(vec2(q.x*5.,q.y*3.+n21(q*8.)*1.5)),b=n21(vec2(q.x*9.+3.,q.y*16.+uT*1.3)),d=h21(floor(vec2(q.x*22.,q.y*95.+floor(uT*.7)*3.)));return smoothstep(.56,.80,a)*smoothstep(.35,.8,b)+step(.93,d)*.8;}
