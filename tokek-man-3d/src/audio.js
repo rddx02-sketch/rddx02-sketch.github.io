@@ -15,9 +15,12 @@ N(t,o){const c=this.ctx,s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.cr
 O(t,o){const c=this.ctx,s=c.createOscillator(),g=c.createGain(),d=o.d||.2,a=o.a??.002;s.type=o.t||'sine';s.frequency.setValueAtTime(o.f,t);if(o.f2)s.frequency.exponentialRampToValueAtTime(o.f2,t+(o.fd||a+d));this.env(g,t,a,d,o.g??.3);let n=s;if(o.lp){const f=c.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(o.lp,t);if(o.lp2)f.frequency.exponentialRampToValueAtTime(o.lp2,t+a+d);f.Q.value=o.q??.7;s.connect(f);n=f}if(o.am){const m=c.createOscillator(),k=c.createGain(),h=c.createGain();m.frequency.value=o.am;k.gain.value=.5;h.gain.value=.5;m.connect(k);k.connect(h.gain);n.connect(h);n=h;m.start(t);m.stop(t+a+d+.05)}n.connect(g);this.to(g,o);s.start(t);s.stop(t+a+d+.05);return g}
 to(g,o){let n=g;if(o.p){const p=this.ctx.createStereoPanner?this.ctx.createStereoPanner():null;if(p){p.pan.value=o.p;g.connect(p);n=p}}n.connect(o.out||this.sfx)}
 metal(t,f,g,d,o={}){const P=o.r||[1,1.593,2.136,2.653,3.598];P.forEach((r,i)=>this.O(t,{f:f*r*(1+(R()-.5)*.01),g:g/(1+i*.7),d:d/(1+i*.45),t:i>2?'triangle':'sine',...o}))}
+// a sound at a place in the world: side, distance, and duller when it comes from behind
+from(n,pos,o={}){const C=this.cam;if(!C||!pos)return this.play(n,o);const e=C.matrixWorld.elements,x=pos.x-e[12],y=pos.y-e[13],z=pos.z-e[14],D=Math.hypot(x,y,z)||1,r=(x*e[0]+y*e[1]+z*e[2])/D,f=-(x*e[8]+y*e[9]+z*e[10])/D;this.play(n,{...o,p:Math.max(-.95,Math.min(.95,r*1.15)),v:(o.v??1)*Math.min(1.1,7.5/(D+3.2))*(f<0?.72:1)})}
 play(n,o={}){if(this.log)this.log.push([n,o]);if(!this.ctx||this.mute)return;this.at(n,o,this.ctx.currentTime)}
-at(n,o,t){const l=this.last[n]||-9;if(t-l<(n=='step'?.10:.03))return;this.last[n]=t;const v=o.v??1,N=x=>this.N(t+(x.w||0),{...x,g:x.g*v,p:x.p??o.p}),O=x=>this.O(t+(x.w||0),{...x,g:x.g*v,p:x.p??o.p}),M=(f,g,d,x={})=>this.metal(t+(x.w||0),f,g*v,d,x);
+at(n,o,t){const l=this.last[n]||-9;if(t-l<(n=='step'?.10:.03))return;this.last[n]=t;const v=o.v??1,N=x=>this.N(t+(x.w||0),{...x,g:x.g*v,p:x.p??o.p}),O=x=>this.O(t+(x.w||0),{...x,g:x.g*v,p:x.p??o.p}),M=(f,g,d,x={})=>this.metal(t+(x.w||0),f,g*v,d,{p:o.p,...x});
 switch(n){
+case'rstep':O({f:82+R()*14,f2:44,d:.10,g:.42});N({t:'lowpass',f:900,f2:260,d:.06,g:.26});M(210+R()*40,.05,.12,{r:[1,2.3,3.9]});break;case'box':N({t:'lowpass',f:1100,f2:160,d:.24,g:.75});O({f:120,f2:52,d:.18,g:.6});N({f:650,q:1.4,d:.12,g:.35,w:.09});break;case'chain':for(let i=0;i<9;i++){const w=i*.17+R()*.07;M(900+R()*900,.055,.10,{w,r:[1,1.47,2.31]});N({f:2600+R()*900,q:2,d:.11,g:.10,w})}N({t:'bandpass',f:520,f2:430,q:1.2,d:1.5,a:.15,g:.16});break;case'hornp':{const c=this.ctx;for(const[f,k]of[[392,1],[494,1],[196,.5]]){const s=c.createOscillator(),g=c.createGain(),p=c.createStereoPanner?c.createStereoPanner():null,l=c.createBiquadFilter();l.type='lowpass';l.frequency.value=1900;s.type='sawtooth';s.frequency.setValueAtTime(f*1.07,t);s.frequency.linearRampToValueAtTime(f*.90,t+.42);this.env(g,t,.03,.42,.11*v*k);s.connect(l);l.connect(g);if(p){p.pan.setValueAtTime(o.p||0,t);p.pan.linearRampToValueAtTime(-(o.p||0),t+.40);g.connect(p);p.connect(this.sfx)}else g.connect(this.sfx);s.start(t);s.stop(t+.5)}break}
 case'step':N({t:'lowpass',f:700+R()*300,f2:220,d:.07,g:.5});N({t:'highpass',f:3200+R()*1500,d:.10,g:.07,w:.012});break;
 case'jump':N({f:380,f2:1000,d:.22,g:.22,a:.03});break;
 case'leap':O({f:120,f2:36,d:.42,g:.65});O({t:'sawtooth',f:260,f2:62,d:.35,g:.22,lp:1600,lp2:200});N({f:2200,f2:380,d:.42,g:.30});O({f:1700,f2:420,d:.28,g:.05});break;
@@ -54,7 +57,7 @@ case'slam':O({f:98,f2:24,d:.75,g:1.25});N({t:'lowpass',f:1700,f2:90,d:.6,g:.9});
 case'radio':N({f:2100,q:1.6,d:.05,g:.13});O({f:1180,d:.05,g:.05,w:.05});break;case'radioE':N({f:1700,q:1.4,d:.07,g:.10});break;
 case'pad':O({f:520,f2:190,d:.06,g:.12});N({f:1200,q:2,d:.045,g:.12});break;
 case'deny':O({t:'square',f:150,f2:118,d:.18,g:.09,lp:800});break;
-case'ui':O({f:640,f2:900,d:.05,g:.07});break;case'ok':O({f:520,d:.10,g:.09});O({f:780,d:.16,g:.09,w:.07});break;
+case'ui':this.croak(t,250,.035,.20*v,120,[950,2400],24);O({f:1500,f2:900,d:.03,g:.05});break;case'jauh':this.croak(t,330,.11,.075*v,560,[820,1700]);this.croak(t+.17,420,.22,.085*v,290,[1300,2200],62);break;case'ok':O({f:520,d:.10,g:.09});O({f:780,d:.16,g:.09,w:.07});break;
 case'rvoice':for(let i=0;i<6;i++)this.croak(t+i*.15+R()*.05,78+R()*46,.10,.20*v,60+R()*30,[420+R()*500,1300+R()*900],28);O({t:'square',f:1240,d:.05,g:.03,lp:3000});break;
 case'sus':O({t:'triangle',f:620,f2:930,d:.16,a:.01,g:.10});O({f:1240,d:.10,g:.05,w:.10});break;
 case'scan':O({f:880,f2:1760,d:.5,a:.25,g:.07});O({t:'triangle',f:440,f2:880,d:.5,a:.25,g:.07});break;
@@ -100,6 +103,8 @@ bar(t,f,g,out){for(const[r,a,d]of[[1,1,1.9],[2.76,.42,.9],[5.4,.20,.35],[2.01,.1
 say(t,on=true,o={}){try{const S=window.speechSynthesis;if(!S||!on||!this.vs||o.soft&&S.speaking)return;const V=S.getVoices().find(v=>/^id/i.test(v.lang));if(!V)return;S.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[—…]/g,', '));u.voice=V;u.lang=V.lang;u.pitch=o.pitch??.62;u.rate=o.rate??1.06;u.volume=Math.min(1,this.vs*(o.v??1));S.speak(u)}catch(_){}}
 // total silence for a moment; and the music steps back while the heart is beating
 duck(T=1){if(!this.ctx)return;const t=this.ctx.currentTime,g=this.lim.gain;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(0,t+.03);g.setValueAtTime(0,t+T);g.linearRampToValueAtTime(1,t+T+.12)}
+// rain and music stop, everything else stays audible
+still(T=1){if(!this.ctx)return;const t=this.ctx.currentTime;for(const[g,v]of[[this.amb.gain,this.vs],[this.mus.gain,this.vm]]){g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(0,t+.07);g.setValueAtTime(0,t+T);g.linearRampToValueAtTime(v,t+T+.6)}}
 low(v){this.lw=v;if(!this.ctx)return;this.mus.gain.setTargetAtTime(this.vm*(v?.10:1),this.ctx.currentTime,v?.12:.5)}
 hush(){try{window.speechSynthesis&&window.speechSynthesis.cancel()}catch(_){}}}
 
