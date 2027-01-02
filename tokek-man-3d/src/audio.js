@@ -44,6 +44,7 @@ case'shotE':O({t:'square',f:820,f2:110,d:.22,g:.12,lp:2600});N({f:900,f2:300,d:.
 case'boost':N({f:260,f2:2600,d:.7,a:.10,g:.45,q:.8});O({t:'sawtooth',f:90,f2:330,d:.55,a:.08,g:.20,lp:900});O({f:80,f2:36,d:.5,g:.7});break;
 case'pass':N({f:900,f2:300,d:.34,a:.07,g:.50,q:.9});O({t:'sawtooth',f:190,f2:120,d:.32,a:.06,g:.07,lp:700});break;
 case'crash':N({t:'lowpass',f:4200,f2:200,d:.55,g:1.0});O({f:105,f2:28,d:.45,g:1.1});M(270,.16,.6);N({t:'highpass',f:3600,d:.42,g:.22,w:.04});break;
+case'horn':for(const f of[392,494])O({t:'sawtooth',f,d:.34,a:.02,g:.085,lp:1900});for(const f of[392,494])O({t:'sawtooth',f,d:.5,a:.02,g:.085,lp:1900,w:.44});break;
 case'scrape':N({f:3100,f2:2300,q:2.5,d:.20,g:.20});break;
 case'lock':for(const w of[0,.13,.26])O({f:1560,d:.06,g:.07,w});break;
 case'beamUp':O({t:'sawtooth',f:64,f2:520,a:1.0,d:.14,g:.17,lp:300,lp2:3200});O({f:1040,f2:2080,a:1.0,d:.1,g:.035});break;
@@ -54,8 +55,12 @@ case'radio':N({f:2100,q:1.6,d:.05,g:.13});O({f:1180,d:.05,g:.05,w:.05});break;ca
 case'pad':O({f:520,f2:190,d:.06,g:.12});N({f:1200,q:2,d:.045,g:.12});break;
 case'deny':O({t:'square',f:150,f2:118,d:.18,g:.09,lp:800});break;
 case'ui':O({f:640,f2:900,d:.05,g:.07});break;case'ok':O({f:520,d:.10,g:.09});O({f:780,d:.16,g:.09,w:.07});break;
+case'rvoice':for(let i=0;i<6;i++)this.croak(t+i*.15+R()*.05,78+R()*46,.10,.20*v,60+R()*30,[420+R()*500,1300+R()*900],28);O({t:'square',f:1240,d:.05,g:.03,lp:3000});break;
+case'sus':O({t:'triangle',f:620,f2:930,d:.16,a:.01,g:.10});O({f:1240,d:.10,g:.05,w:.10});break;
 case'scan':O({f:880,f2:1760,d:.5,a:.25,g:.07});O({t:'triangle',f:440,f2:880,d:.5,a:.25,g:.07});break;
 case'door':N({t:'lowpass',f:600,f2:140,d:1.1,g:.6});M(120,.20,1.2);break;
+case'rev0':O({t:'sawtooth',f:48,f2:190,d:.62,a:.05,g:.20,lp:1100});O({t:'square',f:24,f2:95,d:.62,a:.05,g:.13,lp:700});O({t:'sawtooth',f:182,f2:96,d:.7,a:.03,g:.15,lp:900,w:.55});O({t:'sine',f:70,f2:38,d:.35,a:.005,g:.5});N({f:420,f2:900,q:.8,d:.7,a:.05,g:.16});break;
+case'slip':N({f:1750,f2:1250,q:5,d:1.15,a:.06,g:.15});N({f:2600,f2:1900,q:6,d:1.0,a:.06,g:.07});break;
 case'skid':N({f:1500,f2:850,q:3.2,d:1.9,a:.1,g:.38});N({f:2300,f2:1300,q:4,d:1.7,a:.1,g:.20});break;
 case'braam':for(const d of[0,.07,-.09,12.04])O({t:'sawtooth',f:mid(38+d),d:2.6,a:.09,g:.17,lp:300,lp2:1500});O({f:mid(26),d:2.8,g:.8,a:.05});break;
 case'riser':N({f:200,f2:5200,d:.2,a:o.d||2,g:.26,q:1.2});O({t:'sawtooth',f:55,f2:220,d:.2,a:o.d||2,g:.09,lp:900});break;

@@ -1,5 +1,7 @@
 // Materials of the characters: film plasma in the alpha channel of the colour map, rain on the costume, cloth fuzz, light from the street lamps around
 import * as THREE from 'three';
+// how far the jaw is open while he speaks
+export const jaw={value:0};
 export const plasma={value:.35},wet={value:0},time={value:0},rimC={value:new THREE.Color(0,0,0)};
 export const NL=4;
 // the lamps nearest to the action, shared by all characters (the city itself has its lamp light baked in)
@@ -21,20 +23,21 @@ export const keyL={value:new THREE.Vector3(1.9,1.9,1.0)},keyB={value:new THREE.V
 // kind: 'body' | 'head' | 'cloth' | 'cape' | 'bot' | 'plain';  o.ramp plasma colour, o.pl own brightness uniform, o.tint
 export function patchHero(m,kind='body',o={}){const head=kind=='head',cloth=kind=='cloth'||kind=='cape',gpu=kind=='cape',bot=kind=='bot',R=RAMP[o.ramp||'fire'],pl=o.pl||plasma,old=m.onBeforeCompile,extra=o.extra||null;
 m.onBeforeCompile=(s,r)=>{old&&old.call(m,s,r);s.uniforms.uPl=pl;s.uniforms.uWet=wet;s.uniforms.uT=time;s.uniforms.uRim=rimC;s.uniforms.uLp=lampP;s.uniforms.uLc=lampC;s.uniforms.uKey=o.key||(bot?keyB:keyL);s.uniforms.uFc=faceL;if(!bot)s.fragmentShader='#define FACE '+(o.face??(head?1.:cloth?.22:.34)).toFixed(3)+'\n'+s.fragmentShader;if(extra)Object.assign(s.uniforms,extra);
-s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vBp;').replace('#include <project_vertex>',(gpu?'vBp=vec3(uv*vec2(1.6,1.2),0.);':'vBp=position;')+'\n#include <project_vertex>');
+if(head)s.uniforms.uJaw=jaw;s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vBp;'+(head?'uniform float uJaw;':'')).replace('#include <begin_vertex>',head?`#include <begin_vertex>
+{vec3 p=position;float ax=abs(p.x),low=smoothstep(1.6635,1.6515,p.y),w=smoothstep(1.6704,1.6676,p.y)*smoothstep(.050,.084,p.z)*mix(1.-smoothstep(.016,.033,ax),1.-smoothstep(.040,.058,ax),low);transformed.y-=uJaw*.0105*w;transformed.z-=uJaw*.0045*w*low;transformed.y+=uJaw*.0022*smoothstep(1.6678,1.6708,p.y)*smoothstep(1.6875,1.6755,p.y)*smoothstep(.10,.118,p.z)*(1.-smoothstep(.014,.030,ax));}`:'#include <begin_vertex>').replace('#include <project_vertex>',(gpu?'vBp=vec3(uv*vec2(1.6,1.2),0.);':'vBp=position;')+'\n#include <project_vertex>');
 s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
-uniform float uPl,uWet,uT;uniform vec3 uRim,uKey;uniform vec4 uFc;uniform vec4 uLp[${NL}];uniform vec3 uLc[${NL}];varying vec3 vBp;float pM,wS;vec3 eyeC;${extra?'uniform float uHurt,uDis,uFd;':''}
+uniform float uPl,uWet,uT${head?',uJaw':''};uniform vec3 uRim,uKey;uniform vec4 uFc;uniform vec4 uLp[${NL}];uniform vec3 uLc[${NL}];varying vec3 vBp;float pM,wS,mB;vec3 eyeC;${extra?'uniform float uHurt,uDis,uFd;':''}
 float h21(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}
 float n21(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}
 float rivulet(vec3 p){vec2 q=vec2(atan(p.x,p.z+.03)*9.+p.x*14.,p.y);float a=n21(vec2(q.x*5.,q.y*3.+n21(q*8.)*1.5)),b=n21(vec2(q.x*9.+3.,q.y*16.+uT*1.3)),d=h21(floor(vec2(q.x*22.,q.y*95.+floor(uT*.7)*3.)));return smoothstep(.56,.80,a)*smoothstep(.35,.8,b)+step(.93,d)*.8;}
 vec3 plasmaRamp(float m){vec3 a=${R[0]},b=${R[1]},c=${R[2]};return m<.55?mix(vec3(0.),mix(a,b,smoothstep(.12,.55,m)),smoothstep(0.,.18,m)):mix(b,c,smoothstep(.55,1.,m));}`)
 .replace('#include <map_fragment>',gpu?`#include <map_fragment>
 pM=0.;wS=uWet>.01?rivulet(vBp)*uWet:0.;if(gl_FrontFacing)diffuseColor.rgb*=vec3(.50,.36,.38);else diffuseColor.rgb*=vec3(.62,.70,.86);diffuseColor.rgb*=1.-.34*uWet;`:`#include <map_fragment>
-${extra?'if(uFd>.01&&fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))<uFd)discard;':''}pM=clamp((sampledDiffuseColor.a-.5)*2.,0.,1.);diffuseColor.a=1.;${head&&!o.ramp?'eyeC=diffuseColor.rgb*(.35+.65*smoothstep(.02,.30,diffuseColor.r));diffuseColor.rgb*=1.-.72*pM;':''}wS=uWet>.01?rivulet(vBp)*uWet:0.;diffuseColor.rgb*=1.-(.30)*uWet*(1.-pM);${bot?'diffuseColor.rgb*=.62;':''}${extra?'diffuseColor.rgb*=mix(1.,.35+.3*n21(vBp.xy*31.),uDis);':''}`)
+${extra?'if(uFd>.01&&fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))<uFd)discard;':''}pM=clamp((sampledDiffuseColor.a-.5)*2.,0.,1.);diffuseColor.a=1.;${head&&!o.ramp?'eyeC=diffuseColor.rgb*(.35+.65*smoothstep(.02,.30,diffuseColor.r));diffuseColor.rgb*=1.-.72*pM;mB=uJaw>.01&&vBp.z>.10?clamp(uJaw*2.6,0.,1.)*(1.-smoothstep(.0009,.0026,abs(vBp.y-1.6690)))*(1.-smoothstep(.016,.027,abs(vBp.x))):0.;diffuseColor.rgb*=1.-.94*mB;':''}wS=uWet>.01?rivulet(vBp)*uWet:0.;diffuseColor.rgb*=1.-(.30)*uWet*(1.-pM);${bot?'diffuseColor.rgb*=.62;':''}${extra?'diffuseColor.rgb*=mix(1.,.35+.3*n21(vBp.xy*31.),uDis);':''}`)
 .replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
 roughnessFactor=mix(roughnessFactor,roughnessFactor*${cloth?'.72':'.62'},uWet);roughnessFactor=mix(roughnessFactor,.13,clamp(wS,0.,1.)*${cloth?'.45':'.85'});`)
 .replace('#include <lights_physical_fragment>',`#include <lights_physical_fragment>
-${cloth?'material.specularColor*=.45;material.specularF90=.35;':head?'material.specularColor*=mix(.75,1.,uWet);material.specularColor*=1.-.80*pM;material.specularF90*=1.-.75*pM;':''}`)
+${cloth?'material.specularColor*=.45;material.specularF90=.35;':head?'material.specularColor*=mix(.75,1.,uWet);material.specularColor*=(1.-.80*pM)'+(o.ramp?'':'*(1.-.96*mB)')+';material.specularF90*=(1.-.75*pM)'+(o.ramp?'':'*(1.-.96*mB)')+';':''}`)
 .replace('#include <lights_fragment_begin>',LAMPS)
 .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
 `+(head&&!o.ramp?`totalEmissiveRadiance+=eyeC*vec3(1.,.78,.42)*pM*(.30+uPl*.62);`:`totalEmissiveRadiance+=plasmaRamp(pM)*pM*uPl*${bot?'5.5':'2.6'};`)+(extra?'totalEmissiveRadiance+=vec3(1.,.50,.20)*uHurt*(.05+.55*pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),2.));':''))

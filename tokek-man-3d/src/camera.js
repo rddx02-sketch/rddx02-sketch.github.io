@@ -1,9 +1,11 @@
 // Third-person camera: shoulder view, wide combat view, glide chase, collision with the city, shake, cut-scene shots
 import * as THREE from 'three';import {wrap,damp,clamp,smooth} from './player.js';
-const V=()=>new THREE.Vector3,a=V(),b=V(),c=V(),d=V(),UP=new THREE.Vector3(0,1,0);
+const V=()=>new THREE.Vector3,a=V(),b=V(),c=V(),d=V(),UP=new THREE.Vector3(0,1,0),qa=new THREE.Quaternion;
 export class Cam{constructor(cam){this.c=cam;this.yaw=0;this.pit=.12;this.d=3.6;this.f=V();this.sh=0;this.t=0;this.fov=60;this.idle=9;this.side=.42;this.h=1.52;this.shot=null;this.bl=0;this.fp=V();this.fl=V();this.roll=0;this.kick=0;this.fo=0}
 snap(p,yaw,pit=.12){this.yaw=yaw;this.pit=pit;this.f.copy(p);this.f.y+=this.h;this.d=3.6;this.first=true}
 shake(k){this.sh=Math.min(1.2,Math.max(this.sh,k))}
+// from the picture that is on screen now into the play camera, without a cut
+flow(T=.9){const k=this.c;this.shot=null;this.fw={p:k.position.clone(),q:k.quaternion.clone(),f:k.fov,t:0,T,h:null}}
 // a shot is a function(t)->{p,l,f,r}; it ends by itself after T seconds, or stays until cleared
 play(fn,T,o={}){this.shot={fn,T,t:0,o};this.bl=0}stop(){this.shot=null}
 update(dt,P,I,mode,solid,o={}){const cam=this.c;this.t+=dt;const A=cam.aspect,port=A<1;const[lx,ly]=I?I.look():[0,0];if(lx||ly)this.idle=0;else this.idle+=dt;this.yaw=wrap(this.yaw+lx);this.pit=clamp(this.pit-ly,-.95,1.25);
@@ -20,5 +22,6 @@ let L=D;if(solid){const sr=solid.ray(this.f,d.set(rx,0,rz),this.S+.25);if(sr<thi
 const pos=a.copy(b).addScaledVector(dir,this.d);if(solid){const g=solid.ground(pos.x,pos.z,pos.y+1.2,.1);if(pos.y<g+.22)pos.y=g+.22}const look=b;let fv=F,ro=0;this.fov=damp(this.fov,F,4,dt);fv=this.fov+this.fo;
 cam.position.copy(pos);cam.up.copy(UP);cam.lookAt(look);
 if(this.shot){const s=this.shot;s.t+=dt;if(s.T&&s.t>=s.T){const cb=s.o.end;this.shot=null;this.bk=s.o.out??0;cb&&cb()}else{const r=s.fn(s.t,s.T?s.t/s.T:0);const k=s.o.in?smooth(s.t/s.o.in):1;if(k<1){cam.position.lerp(r.p,k);d.copy(look).lerp(r.l,k);cam.lookAt(d)}else{cam.position.copy(r.p);cam.lookAt(r.l)}fv=fv+((port?(r.f||50)+14:r.f||50)-fv)*k;ro=(r.r||0)*k}}
+if(this.fw&&!this.shot){const w=this.fw;if(!w.h){w.h=P.pos.clone();if(w.p.distanceTo(cam.position)>17)w.t=9}w.t+=dt;const k=smooth(w.t/w.T);if(k>=1)this.fw=null;else{a.copy(w.p).add(P.pos).sub(w.h);cam.position.lerpVectors(a,cam.position,k);qa.copy(cam.quaternion);cam.quaternion.slerpQuaternions(w.q,qa,k);fv=w.f+(fv-w.f)*k}}else if(this.shot)this.fw=null;
 this.sh=Math.max(0,this.sh-dt*1.9);const q=this.sh*this.sh,T=this.t;if(q>.0005){cam.rotateX(Math.sin(T*47)*.016*q);cam.rotateY(Math.sin(T*53+1)*.016*q);cam.rotateZ(Math.sin(T*41+2)*.020*q)}this.roll=damp(this.roll,(o.roll||0)+ro,5,dt);if(Math.abs(this.roll)>.0005)cam.rotateZ(this.roll);this.kick=damp(this.kick,0,7,dt);fv+=this.kick;
 if(Math.abs(cam.fov-fv)>.01){cam.fov=fv;cam.updateProjectionMatrix()}cam.updateMatrixWorld()}}
