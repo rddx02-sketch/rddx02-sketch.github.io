@@ -7,7 +7,7 @@ Halaman dengar: https://rddx02-sketch.github.io/Lagu%20Tokek%20Man/
 | File | Isi |
 |---|---|
 | `Tokek-Man-Takkan-Padam.mp3` | Takkan Padam · Lagu tema resmi film Tokek Man · 3:30 |
-| `Tokek-Man-Not-Tonight.mp3` | Not Tonight · Rock power ballad · Inggris · 2:48 |
+| `Tokek-Man-Not-Tonight.mp3` | Not Tonight · Rock power ballad · Inggris · 2:49 |
 | `Tokek-Man-Urip-Iku-Urup.mp3` | Urip Iku Urup · Hidup Itu Menyala · Jawa, Indonesia, Inggris, Jepang · 2:36 |
 | `Tokek-Man-Alon-Alon-Pinggir-Jalan.mp3` | Alon-Alon (You're Not Alone) — Versi Pinggir Jalan · Pelan-Pelan · Indonesia, Jawa, Inggris, Jepang · 1:57 |
 | `Tokek-Man-Alon-Alon-Anak-12-Tahun.mp3` | Alon-Alon (You're Not Alone) — Versi Anak 12 Tahun · Pelan-Pelan · Indonesia, Jawa, Inggris, Jepang · 2:01 |
