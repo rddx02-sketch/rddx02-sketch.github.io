@@ -11,10 +11,10 @@ Lembar lengkap ada di `referensi/`. Foto acuan ada di `referensi/foto-acuan/`. *
 | 5 | Pak Darto | Manusia | Singlet putih, sarung kawung, kumis | Model realistis di game |
 | 6 | Pak RT | Manusia | Batik biru, peci hitam | Model realistis di game |
 | 7 | Sari | Manusia | Kaus kuning, celana merah, dua kepang | Model realistis di game |
-| 8 | Melati | Lebah madu | Dada berbulu emas, serbuk di kaki | Foto acuan siap, model masih sederhana |
-| 9 | Bang Capit | Kepiting bakau | Cangkang cokelat jingga | Foto acuan siap, model masih sederhana |
-| 10 | Kak Pipit | Burung gereja | Topi cokelat, bercak pipi hitam | Foto acuan siap, model masih sederhana |
-| 11 | Lele Tua | Lele | Kulit gelap, kumis panjang | Foto acuan siap, model masih sederhana |
-| 12 | Ojol | Pengendara | Jaket dan helm hijau polos, tanpa merek | Foto acuan siap, model masih sederhana |
+| 8 | Melati | Lebah madu | Dada berbulu emas, serbuk di kaki | Model realistis di game |
+| 9 | Bang Capit | Kepiting bakau | Cangkang cokelat jingga | Model realistis di game |
+| 10 | Kak Pipit | Burung gereja | Topi cokelat, bercak pipi hitam | Model realistis di game |
+| 11 | Lele Tua | Lele | Kulit gelap, kumis panjang | Model realistis di game |
+| 12 | Ojol | Pengendara | Jaket dan helm hijau polos, tanpa merek | Model realistis di game |
 
 Jentik dan nimfa (tahap 1) juga masih memakai model sederhana.

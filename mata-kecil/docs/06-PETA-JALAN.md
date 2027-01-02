@@ -2,7 +2,7 @@
 | Tahap | Isi | Syarat lanjut |
 |---|---|---|
 | 1 (selesai) | 4 hewan, rumah, got, taman, pasar, Got Mampet, bot | 5-10 orang mencoba |
-| 2 | Perbaikan dari pemain, 5 tokoh realistis sisanya, Malam Fogging | Pemain mau main lagi besoknya |
+| 2 | Perbaikan dari pemain, jentik dan nimfa realistis, Malam Fogging | Pemain mau main lagi besoknya |
 | 3 | Online 4 orang lewat QR, lalu ruang 20-30 orang | Uji beban lolos |
 | 4 | Lebah, kepiting, burung bisa dimainkan; Muara Angke dan jalanan Jakarta | |
 | 5 | Koloni, barter antarpemain, filter obrolan, lapor dan blokir | Ada orang yang menangani laporan |

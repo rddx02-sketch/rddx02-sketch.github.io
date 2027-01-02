@@ -30,9 +30,11 @@ Waktu di atas adalah pemain buatan yang selalu tahu jalan. Manusia akan jauh leb
 13. Hewan dan manusia tampak seperti mainan: 7 tokoh diganti model realistis.
 14. Air terlalu oranye: pantulan diredam.
 15. Saat menggigit, kamera bisa membelakangi Pak Darto: kini menoleh sendiri.
+16. Lebah, kepiting, burung, lele, dan ojol masih seperti mainan: diganti model realistis, dan burung gereja ditambahkan di pagar serta tiang listrik.
+17. Pedagang pasar gelap dan kepiting tertutup dagangan: cahaya lapak diperkuat, kepiting dan semut berdiri di atas peti.
 
 ## Masih terbuka
 - Belum dicoba manusia dan belum diukur di HP sungguhan.
 - Tingkat kesulitan cenderung mudah: pemain buatan pemula pun jarang pingsan.
-- Jentik, nimfa, lebah, kepiting, burung, lele, dan ojol belum realistis.
+- Jentik dan nimfa belum realistis.
 - Baru satu quest gabungan. Peta baru rumah, teras, got, dan taman; kota Jakarta masih latar.
