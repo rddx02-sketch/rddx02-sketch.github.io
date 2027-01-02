@@ -37,6 +37,7 @@ case'hurt':O({f:110,f2:38,d:.25,g:.95});N({t:'lowpass',f:1400,f2:200,d:.18,g:.65
 case'warn':O({t:'square',f:980,f2:1480,d:.10,g:.07,lp:3600});O({f:1960,d:.14,g:.08,w:.05});break;
 case'warnH':O({t:'sawtooth',f:150,f2:84,d:.55,g:.26,lp:900,am:24});O({f:520,f2:260,d:.34,g:.11});break;
 case'alert':O({t:'square',f:420,d:.12,g:.06,lp:2200});O({t:'square',f:630,d:.18,g:.06,lp:2200,w:.13});break;
+case'zap':for(let i=0;i<7;i++){const w=i*.075+R()*.05;N({f:2600+R()*3400,q:1.1,d:.05+R()*.05,g:.30,w});O({t:'sawtooth',f:100+R()*20,f2:96,d:.09,g:.24,lp:2600,w})}O({t:'square',f:50,f2:48,d:.62,g:.16,lp:900});N({t:'highpass',f:5200,d:.5,g:.16});O({f:120,f2:34,d:.35,g:.6});break;case'zapt':N({f:3600+R()*2600,q:1.2,d:.05,g:.16});N({f:2400+R()*2600,q:1.2,d:.04,g:.12,w:.06+R()*.05});O({t:'sawtooth',f:100,f2:98,d:.10,g:.05,lp:2000});break;
 case'down':O({t:'sawtooth',f:340,f2:34,d:1.0,g:.20,lp:1400,lp2:160,am:31});O({f:76,f2:30,d:.38,g:.7,w:.18});N({t:'highpass',f:3200,d:.5,g:.06,w:.1});break;
 case'break':N({t:'highpass',f:2200,f2:5200,d:.55,g:.34});M(900,.12,.7);O({f:140,f2:32,d:.5,g:.9});break;
 case'charge':O({t:'sawtooth',f:70,f2:420,d:.18,a:.62,g:.20,lp:420,lp2:2600});O({f:240,f2:1250,d:.12,a:.66,g:.10});N({f:500,f2:3600,d:.10,a:.64,g:.14,q:2});break;

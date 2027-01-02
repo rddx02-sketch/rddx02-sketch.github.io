@@ -1,6 +1,6 @@
 // Static geometry: merged per material and map cell, with lamp light baked into the vertices (lamps cast shadows)
 import * as THREE from 'three';
-export class Geo{constructor(cell=64){this.m=new Map;this.cell=cell;this.boxes=[];this.lamps=[];this.seed=7}
+export class Geo{constructor(cell=64){this.m=new Map;this.cell=cell;this.boxes=[];this.lamps=[];this.ceil=[];this.seed=7}
 r(){this.seed=(this.seed*48271)%2147483647;return this.seed/2147483647}
 bk(k,x,z){const q=k+'|'+Math.floor(x/this.cell)+'|'+Math.floor(z/this.cell);let b=this.m.get(q);if(!b){b={k,p:[],n:[],u:[],c:[],i:[]};this.m.set(q,b)}return b}
 // o corner, a and b edge vectors, normal = a x b
@@ -24,7 +24,8 @@ build(mats,o={}){const G=new THREE.Group;for(const B of this.m.values()){const g
 // collision helpers on axis aligned boxes, with a coarse grid
 export class Solid{constructor(B,cell=12){this.B=B;this.c=cell;this.g=new Map;B.forEach((b,i)=>{for(let x=Math.floor(b.a[0]/cell);x<=Math.floor(b.b[0]/cell);x++)for(let z=Math.floor(b.a[2]/cell);z<=Math.floor(b.b[2]/cell);z++){const k=x*4096+z;(this.g.get(k)||this.g.set(k,[]).get(k)).push(i)}});this.st=new Int32Array(B.length);this.q=0}
 near(x,z,r,f){this.q++;const c=this.c;for(let i=Math.floor((x-r)/c);i<=Math.floor((x+r)/c);i++)for(let j=Math.floor((z-r)/c);j<=Math.floor((z+r)/c);j++){const l=this.g.get(i*4096+j);if(l)for(const k of l)if(this.st[k]!=this.q){this.st[k]=this.q;const b=this.B[k];if(!b.off)f(b)}}}
-ground(x,z,y,r=.28,up=.45){let g=-1e9,B=null;this.near(x,z,r,b=>{if(x>b.a[0]-r&&x<b.b[0]+r&&z>b.a[2]-r&&z<b.b[2]+r&&b.b[1]<=y+up&&b.b[1]>g){g=b.b[1];B=b}});this.hitB=B;return g}
+// skC: robots do not stand on the steel walks
+ground(x,z,y,r=.28,up=.45){let g=-1e9,B=null;const sk=this.skC;this.near(x,z,r,b=>{if(!(sk&&b.ceil)&&x>b.a[0]-r&&x<b.b[0]+r&&z>b.a[2]-r&&z<b.b[2]+r&&b.b[1]<=y+up&&b.b[1]>g){g=b.b[1];B=b}});this.hitB=B;return g}
 // push a capsule (feet at p) out of the walls; returns the wall normal that was touched
-push(p,r,h,step=.45){let W=null;this.near(p.x,p.z,r+.1,b=>{if(p.y+h<=b.a[1]||p.y+step>=b.b[1])return;const cx=Math.max(b.a[0],Math.min(p.x,b.b[0])),cz=Math.max(b.a[2],Math.min(p.z,b.b[2]));let dx=p.x-cx,dz=p.z-cz,d=Math.hypot(dx,dz);if(d>=r)return;if(d<1e-5){const e=[p.x-b.a[0],b.b[0]-p.x,p.z-b.a[2],b.b[2]-p.z],m=Math.min(...e),i=e.indexOf(m);dx=i==0?-1:i==1?1:0;dz=i==2?-1:i==3?1:0;p.x+=dx*(m+r);p.z+=dz*(m+r)}else{dx/=d;dz/=d;p.x=cx+dx*r;p.z=cz+dz*r}W={x:dx,z:dz,b}});return W}
+push(p,r,h,step=.45){let W=null;this.near(p.x,p.z,r+.1,b=>{if(p.y+h<=b.a[1]||p.y+step>=b.b[1]||b.ceil&&p.y<b.a[1]-.5)return;const cx=Math.max(b.a[0],Math.min(p.x,b.b[0])),cz=Math.max(b.a[2],Math.min(p.z,b.b[2]));let dx=p.x-cx,dz=p.z-cz,d=Math.hypot(dx,dz);if(d>=r)return;if(d<1e-5){const e=[p.x-b.a[0],b.b[0]-p.x,p.z-b.a[2],b.b[2]-p.z],m=Math.min(...e),i=e.indexOf(m);dx=i==0?-1:i==1?1:0;dz=i==2?-1:i==3?1:0;p.x+=dx*(m+r);p.z+=dz*(m+r)}else{dx/=d;dz/=d;p.x=cx+dx*r;p.z=cz+dz*r}W={x:dx,z:dz,b}});return W}
 ray(o,d,L){let T=L,B=null;const n=Math.ceil(L/this.c*2)+1;this.q++;for(let s=0;s<=n;s++){const t=L*s/n,i=Math.floor((o.x+d.x*t)/this.c),j=Math.floor((o.z+d.z*t)/this.c),l=this.g.get(i*4096+j);if(l)for(const k of l)if(this.st[k]!=this.q){this.st[k]=this.q;const b=this.B[k];if(b.off)continue;let t0=0,t1=T,ok=1;for(const[a,e]of[['x',0],['y',1],['z',2]]){const q=d[a];if(Math.abs(q)<1e-7){if(o[a]<b.a[e]||o[a]>b.b[e]){ok=0;break}}else{let u=(b.a[e]-o[a])/q,v=(b.b[e]-o[a])/q;if(u>v){const w=u;u=v;v=w}if(u>t0)t0=u;if(v<t1)t1=v;if(t0>t1){ok=0;break}}}if(ok&&t0>0&&t0<T){T=t0;B=b}}}this.hitB=B;return T}}
