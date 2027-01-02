@@ -53,7 +53,7 @@ Petunjuk arah: denyut plasma jingga di kabel berlari ke tempat tujuan. Penanda w
 | `buku/` | Halaman buku sketsa, versi ringan dari `character-sheet/` |
 | `sampul.jpg`, `ikon.png`, `muat-*.webp` | Gambar saat tautan dibagikan, ikon, dan gambar halaman muat |
 
-Kredit pihak ketiga: three.js (lisensi MIT), huruf Anton dan Barlow Condensed (SIL Open Font License), gerakan tubuh dari CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu, didanai NSF EIA-0196217).
+Kredit pihak ketiga: three.js (lisensi MIT), huruf Anton dan Barlow Condensed (SIL Open Font License), gerakan tubuh dari CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu, didanai NSF EIA-0196217), bentuk dasar wajah dari ICT-FaceKit (Copyright (c) 2020 USC Institute for Creative Technologies, lisensi MIT, teks lengkap di `lisensi/ICT-FaceKit.txt`).
 
 ## Character sheet
 
@@ -70,6 +70,9 @@ Kredit pihak ketiga: three.js (lisensi MIT), huruf Anton dan Barlow Condensed (S
 | `character-sheet/9-Robot-Penjaga-Markas.jpg` | Kai-02: robot humanoid 1,9 meter, cerdas, penjaga markas |
 | `character-sheet/10-Tokek-Man-Kepala.jpg` | Kepala dan topeng Tokek Man dari 4 sisi, mengikuti wajah di character sheet nomor 1 |
 | `character-sheet/11-Tokek-Man-Badan-Zirah.jpg` | Badan dan zirah Tokek Man dari 4 sisi, tanpa jubah dan ekor |
+| `character-sheet/12-Tokek-Man-Model-3D.jpg` | Model Tokek Man yang dipakai di game, diambil dari mesin game: depan, 3/4, samping, belakang, detail |
+
+Tokek Man di dalam game mengikuti `1-Tokek-Man.jpg`: wajah, helm, setelan kulit, sabuk, dan jubah ungu tua. Sheet 11 tidak dipakai lagi untuk badannya.
 
 Folder `acuan-3d/` berisi potongan tiap sisi yang dipakai untuk membuat model 3D.
 

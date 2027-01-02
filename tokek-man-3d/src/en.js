@@ -134,7 +134,7 @@ export const EN={
 "Jejak":"Mark",
 "Cicak, motornya":"Cicak, his motorbike",
 "Kai-02, penjaga markas":"Kai-02, guard of the base",
-"Zirah dan kabel plasma":"Armour and plasma lines",
+'Setelan dan jubah':'Suit and cape',
 "Mobil reli":"Rally car",
 "Mobil sport, rancangan A":"Sports car, design A",
 "Mobil sport, rancangan B":"Sports car, design B",

@@ -10,14 +10,14 @@ this.anch=[];for(let i=0;i<nx;i++){const f=i/(nx-1)*(anchors.length-1),a=Math.mi
 let top=0;for(let i=1;i<nx;i++)top+=Math.hypot(...[0,1,2].map(k=>this.anch[i].p[k]-this.anch[i-1].p[k]));this.top=top;
 // flat pattern: sector of a ring -> folds appear because the lower edge is wider than the body
 const th=Math.max(.05,(bottom-top)/len),r0=top/th,F=new Float32Array(N*2);for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const a=(i/(nx-1)-.5)*th,r=r0+j/(ny-1)*len;F[(j*nx+i)*2]=r*Math.sin(a);F[(j*nx+i)*2+1]=r*Math.cos(a)}
-const sc=this.sc=nx/2-1,js=this.js=Math.ceil((o.slit??.44)*(ny-1));const cross=(a,b)=>{const A=a%nx,B=b%nx,lo=Math.min(A,B),hi=Math.max(A,B);return lo<=sc&&hi>sc&&Math.max(a/nx|0,b/nx|0)>=js};
+const sc=this.sc=nx/2-1,js=this.js=Math.ceil((o.slit??.44)*(ny-1)),s0=js/(ny-1),vt=t=>t<s0?t*.453/s0:.453+(t-s0)*.547/(1-s0);const cross=(a,b)=>{const A=a%nx,B=b%nx,lo=Math.min(A,B),hi=Math.max(A,B);return lo<=sc&&hi>sc&&Math.max(a/nx|0,b/nx|0)>=js};
 const C=[],add=(a,b,k)=>cross(a,b)||C.push([a,b,Math.hypot(F[a*2]-F[b*2],F[a*2+1]-F[b*2+1]),k]);
 for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const q=j*nx+i;if(j+1<ny)add(q,q+nx,1);if(i+1<nx&&j)add(q,q+1,1);if(i+1<nx&&j+1<ny){add(q,q+nx+1,.55);add(q+1,q+nx,.55)}if(j+2<ny)add(q,q+2*nx,.10);if(i+2<nx&&j)add(q,q+2,.07)}
 this.ca=new Uint16Array(C.map(c=>c[0]));this.cb=new Uint16Array(C.map(c=>c[1]));this.cl=new Float32Array(C.map(c=>c[2]));this.ck=new Float32Array(C.map(c=>c[3]));
 this.hw=.5*(top+bottom)/2/(nx-1);this.side=new THREE.Vector3(1,0,0);this.tail=null;this.rows=new Float32Array(ny).map((_,j)=>j/(ny-1)*len);this.wind=new THREE.Vector3;this.t=0;this.fresh=true;this.spread=0;this.caps=[];this.floor=-1e9;
 for(let i=0;i<nx;i++)this.im[i]=0;
 this.data=new Float32Array((nx+6)*(ny+2)*4);this.tx=new THREE.DataTexture(this.data,nx+6,ny+2,THREE.RGBAFormat,THREE.FloatType);this.tx.minFilter=this.tx.magFilter=THREE.NearestFilter;
-const g=new THREE.BufferGeometry(),P=[],U=[],I=[],hx=rx>>1;for(const sd of[0,1]){const q=P.length/3;for(let j=0;j<=ry;j++)for(let i=0;i<=hx;i++){const u=(sd+i/hx)*.5;P.push(u,j/ry,sd);U.push(u,1-j/ry*.965)}for(let j=0;j<ry;j++)for(let i=0;i<hx;i++){const a=q+j*(hx+1)+i;I.push(a,a+1,a+hx+1,a+1,a+hx+2,a+hx+1)}}
+const g=new THREE.BufferGeometry(),P=[],U=[],I=[],hx=rx>>1;for(const sd of[0,1]){const q=P.length/3;for(let j=0;j<=ry;j++)for(let i=0;i<=hx;i++){const u=(sd+i/hx)*.5;P.push(u,j/ry,sd);U.push(u,1-vt(j/ry)*.965)}for(let j=0;j<ry;j++)for(let i=0;i<hx;i++){const a=q+j*(hx+1)+i;I.push(a,a+1,a+hx+1,a+1,a+hx+2,a+hx+1)}}
 g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(P.map((_,i)=>i%3==2?1:0),3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));g.setIndex(I);
 const un={uC:{value:this.tx},uG:{value:new THREE.Vector2(nx,ny)}};const H=`uniform sampler2D uC;uniform vec2 uG;
 void cloth(vec3 q,out vec3 P,out vec3 N){vec2 g=q.xy*(uG-1.);vec2 b=min(floor(g),uG-2.);vec2 f=g-b;ivec2 o=ivec2(b);if(q.z>.5)o.x+=4;

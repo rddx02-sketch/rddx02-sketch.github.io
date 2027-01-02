@@ -1,7 +1,7 @@
 // Motion-capture clips, inertial blending, pose layers. Poses are flat quaternion arrays (joint order of the pack).
 import * as THREE from 'three';
 export class Pack{constructor(j,buf){this.joints=j.joints;this.n=j.joints.length;this.clips={};for(const c of j.clips){c.q=new Int16Array(buf,c.o,c.n*this.n*4);c.p=new Float32Array(buf,c.op,c.n*3);this.clips[c.name]=c}}
-static async load(u,get){const[j,b]=await Promise.all([get(u+'.json','json'),get(u+'.bin','arrayBuffer')]);return new Pack(j,b)}}
+static async load(u,get){const[j,b]=await Promise.all([get(u+'.json?v=33','json'),get(u+'.bin?v=33','arrayBuffer')]);return new Pack(j,b)}}
 export class Pose{constructor(n){this.q=new Float32Array(n*4);this.p=new Float32Array(3);this.n=n;for(let i=0;i<n;i++)this.q[i*4+3]=1}
 copy(o){this.q.set(o.q);this.p.set(o.p);return this}}
 const K=1/32767;
