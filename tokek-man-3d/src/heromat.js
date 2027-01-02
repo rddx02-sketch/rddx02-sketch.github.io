@@ -15,7 +15,12 @@ export const lampP={value:Array.from({length:NL},()=>new THREE.Vector4(0,-99,0,1
 const RAMP={fire:['vec3(.40,.085,.010)','vec3(1.,.31,.032)','vec3(1.,.52,.10)'],violet:['vec3(.14,.020,.34)','vec3(.52,.080,1.)','vec3(.78,.42,1.)'],ice:['vec3(.02,.12,.34)','vec3(.08,.45,1.)','vec3(.55,.85,1.)'],red:['vec3(.34,.010,.010)','vec3(1.,.055,.030)','vec3(1.,.34,.16)']};
 export const LAMPS=`#include <lights_fragment_begin>
 #ifdef RE_Direct
-for(int i=0;i<${NL};i++){vec3 lv=(viewMatrix*vec4(uLp[i].xyz,1.)).xyz-geometryPosition;float ld2=dot(lv,lv),lf=max(0.,1.-ld2/(uLp[i].w*uLp[i].w));if(lf>0.){IncidentLight dl;dl.visible=true;dl.direction=lv*inversesqrt(ld2+1e-4);dl.color=uLc[i]*(lf*lf*3.14159/(ld2+1.6));RE_Direct(dl,geometryPosition,geometryNormal,geometryViewDir,geometryClearcoatNormal,material,reflectedLight);}}
+for(int i=0;i<${NL};i++){vec3 lv=(viewMatrix*vec4(uLp[i].xyz,1.)).xyz-geometryPosition;float ld2=dot(lv,lv),lf=max(0.,1.-ld2/(uLp[i].w*uLp[i].w));if(lf>0.){IncidentLight dl;dl.visible=true;dl.direction=lv*inversesqrt(ld2+1e-4);dl.color=uLc[i]*(lf*lf*3.14159/(ld2+1.6));
+#ifdef FACE
+// right below a street lamp the black leather must stay black: strong lamp light is held back and loses some of its yellow
+float lq=dot(dl.color,vec3(.30,.59,.11));dl.color=mix(dl.color,vec3(lq),.30)/(1.+.45*lq);
+#endif
+RE_Direct(dl,geometryPosition,geometryNormal,geometryViewDir,geometryClearcoatNormal,material,reflectedLight);}}
 // film rig that follows the camera: soft cold fill from above the lens and a teal kicker from behind
 {IncidentLight dl;dl.visible=true;dl.direction=normalize(vec3(.45,.75,.55));dl.color=vec3(.30,.36,.46)*uKey.x;RE_Direct(dl,geometryPosition,geometryNormal,geometryViewDir,geometryClearcoatNormal,material,reflectedLight);dl.direction=normalize(vec3(-.62,.55,-.52));dl.color=vec3(.42,.95,1.25)*uKey.y;RE_Direct(dl,geometryPosition,geometryNormal,geometryViewDir,geometryClearcoatNormal,material,reflectedLight);dl.direction=normalize(vec3(.80,.30,-.50));dl.color=vec3(1.25,.66,.30)*uKey.z;RE_Direct(dl,geometryPosition,geometryNormal,geometryViewDir,geometryClearcoatNormal,material,reflectedLight);}
 #ifdef FACE
