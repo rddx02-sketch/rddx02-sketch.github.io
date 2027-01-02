@@ -18,7 +18,7 @@ Di rumah Pak Darto, di sebuah gang Jakarta, ribuan nyawa kecil hidup tanpa perna
 
 ## Empat babak
 1. **Got Mampet** (ada di tahap 1): gencatan senjata pertama.
-2. **Malam Fogging**: asap putih menyapu gang. Semua harus diselamatkan, termasuk yang dulu musuh.
+2. **Malam Fogging** (sudah ada): Sari demam berdarah, dan Pak RT membawa mesin asap. Manusia bukan penjahat, mereka takut kehilangan anak. Semua hewan harus diselamatkan, termasuk yang dulu musuh. Pagi harinya demam Sari turun, dan ia menyadari jentik masih di air. Pak Darto akhirnya menguras bak.
 3. **Banjir Besar**: semut membentuk rakit hidup, ikan menarik, burung mencari daratan.
 4. **Selamatkan Muara**: mengikuti arus sampai Muara Angke, menemukan pipa limbah, dan membuat manusia akhirnya menengok ke bawah lewat buku Sari.
 

@@ -5,11 +5,19 @@ Yang dilakukan: **1000 permainan penuh otomatis** oleh pemain buatan dengan kema
 ## Hasil 1000 permainan
 ```
 hewan  | tamat | waktu dtk p10/50/90 | pingsan rata | quest | bintang | koin | level
-nyamuk  250/250 122/136/149 0.12 63/79/91 2.77 75/80/100 7/7/7 | per misi 6/7/8  6/6/8  17/17/20  17/20/25  4/5/7
-semut   250/250 168/188/218 0.14 46/56/70 3.00 82/86/106 7/7/7 | per misi 48/54/67  4/4/6  35/41/53  15/19/23  7/10/15
-ikan    250/250 101/116/130 0.01 62/79/91 3.00 100/116/136 7/7/7 | per misi 7/7/9  6/7/9  4/5/6  14/17/21  0/0/0
-capung  250/250 124/139/150 0.00 63/79/89 3.00 80/80/100 7/7/7 | per misi 9/11/15  13/16/18  15/17/18  11/12/15  3/4/5
-pemula: pingsan 0.16 mahir: 0.01
+nyamuk  250/250 139/151/165 0.14 45/58/60 2.77 206/231/256 11/11/11 | per misi 11/13/16  10/12/14  21/22/25  30/35/43  10/12/15
+semut   250/250 129/141/154 0.02 37/47/49 3.00 222/244/268 11/11/11 | per misi 35/41/47  11/13/18  20/23/28  10/13/18  4/4/5
+ikan    250/250 113/125/140 0.02 50/62/65 3.00 198/224/258 11/11/11 | per misi 11/12/15  13/15/19  8/9/10  24/29/35  0/1/1
+capung  250/250 112/123/133 0.05 45/58/61 3.00 206/226/256 11/12/12 | per misi 12/14/16  15/17/20  16/16/18  12/14/17  4/5/6
+fogging malam 1 nyamuk  250 waktu 43/62/86 selamat 6.00/6 bintang 2.96 pingsan 0.00
+fogging malam 2 nyamuk  250 waktu 54/59/76 selamat 5.79/6 bintang 2.79 pingsan 0.00
+fogging malam 1 semut   250 waktu 44/62/86 selamat 5.99/6 bintang 2.96 pingsan 0.00
+fogging malam 2 semut   250 waktu 54/59/76 selamat 5.92/6 bintang 2.92 pingsan 0.00
+fogging malam 1 ikan    250 waktu 69/91/110 selamat 5.63/6 bintang 2.60 pingsan 0.01
+fogging malam 2 ikan    250 waktu 76/76/80 selamat 4.22/6 bintang 1.57 pingsan 0.00
+fogging malam 1 capung  250 waktu 44/62/86 selamat 6.00/6 bintang 2.91 pingsan 0.02
+fogging malam 2 capung  250 waktu 56/76/78 selamat 5.65/6 bintang 2.65 pingsan 0.03
+pemula: pingsan 0.16 mahir: 0.00
 gagal {}
 ```
 Waktu di atas adalah pemain buatan yang selalu tahu jalan. Manusia akan jauh lebih lama.
@@ -32,9 +40,25 @@ Waktu di atas adalah pemain buatan yang selalu tahu jalan. Manusia akan jauh leb
 15. Saat menggigit, kamera bisa membelakangi Pak Darto: kini menoleh sendiri.
 16. Lebah, kepiting, burung, lele, dan ojol masih seperti mainan: diganti model realistis, dan burung gereja ditambahkan di pagar serta tiang listrik.
 17. Pedagang pasar gelap dan kepiting tertutup dagangan: cahaya lapak diperkuat, kepiting dan semut berdiri di atas peti.
+18. Game terlalu mudah: Malam Fogging dibuat bertingkat. Rancangan pertamanya selalu menyelamatkan 6 dari 6 anak, jadi jumlah pengikut dikurangi, jeda asap dipendekkan, dan anak bisa hilang.
+19. Di Malam Fogging, Sari masih duduk di taman padahal sakit, dan anak-anak menutupi kamera: diperbaiki.
+20. **Skala salah**: nyamuk dulu setara 25 cm dibanding manusia. Semua hewan, makanan, koin, lapak, alat bahaya, motor, rumah, dan tiang listrik kini berukuran asli. Kamera, laju, tabrakan, dan jarak ambil disesuaikan.
+21. Nyamuk menggigit dari jarak belasan sentimeter dan bisa menembus tubuh: permukaan tubuh Pak Darto kini dipetakan, hewan mendarat tepat di kulit.
+22. Semut menembus toples, kaleng, dan tungku: kini benda padat, toples bisa dipanjat.
+23. Terbang di atas rumah bisa tersedot menembus atap: ditutup.
+24. Pesan evolusi hewan lama muncul setelah ganti hewan: diperbaiki.
+25. Joystick, kemampuan, dan gambar bahaya lama terbawa ke permainan baru: direset.
+26. Benda tugas di Got Mampet tidak terlihat (hanya titik): kini ada serpihan, tali plastik, benang, dan layangan.
+27. Gerakan tersendat di layar 90/120 Hz: langkah waktu dihaluskan.
+28. Tombol, pesan, dan bar saling menimpa di layar kecil dan mendatar: ditata ulang.
+29. Bercak hitam di sirip ikan dan sayap burung yang aneh: diperbaiki.
+30. Tanah dan kulit buram dari dekat: diberi rincian mikro dan pori-pori.
+
+## Audit otomatis
+Setiap bingkai diperiksa selama keempat hewan menamatkan kedua quest, ditambah kontrol acak di tiga ukuran layar: badan atau kamera menembus benda, hewan keluar layar, koin tak terjangkau, misi macet, dan tombol bertabrakan.
 
 ## Masih terbuka
 - Belum dicoba manusia dan belum diukur di HP sungguhan.
-- Tingkat kesulitan cenderung mudah: pemain buatan pemula pun jarang pingsan.
+- Lima misi awal tiap hewan masih mudah. Tantangan baru terasa di Malam Fogging.
 - Jentik dan nimfa belum realistis.
-- Baru satu quest gabungan. Peta baru rumah, teras, got, dan taman; kota Jakarta masih latar.
+- Peta baru rumah, teras, got, dan taman; kota Jakarta masih latar.
