@@ -6,7 +6,9 @@ Gim aksi 3D Tokek Man yang realistis. Terpisah dari gim lama di `tokek-man/`.
 
 ## Misi 1: Hujan di Kota Gulita
 
-Patroli atap saat distrik pelabuhan padam, kejar truk di jalan tol, lalu bertarung di Dermaga 13. Kemajuan tersimpan di perangkat masing-masing.
+Satu kota padam. Satu tokek terjaga. Patroli atap saat distrik pelabuhan padam, kejar truk di jalan tol, lalu bertarung di Dermaga 13. Kemajuan tersimpan di perangkat masing-masing.
+
+**Tujuh Tokek:** tekan Serang tepat saat cincin menutup di tubuh lawan. Tiap ketukan tepat menambah satu bunyi tokek: ganjil untung, genap rugi. Bunyi ketujuh melepas sabetan ekor. Nilai akhir misi juga dihitung dalam tokek, dari 1 sampai 7.
 
 | Tombol | HP | Laptop / PC |
 | --- | --- | --- |
@@ -16,9 +18,14 @@ Patroli atap saat distrik pelabuhan padam, kejar truk di jalan tol, lalu bertaru
 | Tangkis saat tanda biru | Tangkis | K atau klik kanan |
 | Hindar saat segitiga merah | Hindar | C |
 | Lompat, dua kali lompatan plasma, tahan melayang | Lompat | Spasi |
-| Ledakan sonar | Sonar | Q |
+| Ledakan sonar, tahan di dermaga untuk Sonar Penghancur | Sonar | Q |
+| Mata tokek: melihat robot menembus tembok | Mata | Tab |
+| Selip motor: tarik mundur sambil berbelok | Jempol kiri ke bawah | S sambil A atau D |
+| Dorongan plasma di motor | Pacu | Shift |
 
-Stik gim juga bisa dipakai. Mutu gambar dipilih otomatis sesuai perangkat dan bisa diubah di Pengaturan.
+Stik gim juga bisa dipakai. Di Pengaturan ada mutu gambar, bahasa (Indonesia atau Inggris), ukuran teks, kecerahan, dan pengurang kilat serta getaran.
+
+Alamat tambahan: `?l=en` membuka versi bahasa Inggris, `?t=5` menampilkan tantangan "Temanmu dapat 5 tokek".
 
 ## Isi folder
 
@@ -27,7 +34,7 @@ Stik gim juga bisa dipakai. Mutu gambar dipilih otomatis sesuai perangkat dan bi
 | `index.html`, `main.js` | Gim yang tayang |
 | `src/` | Kode sumber. Bangun ulang dengan `npm install` lalu `npm run build` |
 | `tex/`, `*.glb`, `*.bin`, `*.json`, `font/` | Tekstur, model 3D, gerakan, dan huruf |
-| `sampul.jpg`, `ikon.png` | Gambar saat tautan dibagikan, dan ikon |
+| `sampul.jpg`, `ikon.png`, `muat-*.webp` | Gambar saat tautan dibagikan, ikon, dan gambar halaman muat |
 
 Kredit pihak ketiga: three.js (lisensi MIT), huruf Anton dan Barlow Condensed (SIL Open Font License), gerakan tubuh dari CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu, didanai NSF EIA-0196217).
 

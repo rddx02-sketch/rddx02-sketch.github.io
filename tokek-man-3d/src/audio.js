@@ -60,6 +60,11 @@ case'sus':O({t:'triangle',f:620,f2:930,d:.16,a:.01,g:.10});O({f:1240,d:.10,g:.05
 case'scan':O({f:880,f2:1760,d:.5,a:.25,g:.07});O({t:'triangle',f:440,f2:880,d:.5,a:.25,g:.07});break;
 case'door':N({t:'lowpass',f:600,f2:140,d:1.1,g:.6});M(120,.20,1.2);break;
 case'rev0':O({t:'sawtooth',f:48,f2:190,d:.62,a:.05,g:.20,lp:1100});O({t:'square',f:24,f2:95,d:.62,a:.05,g:.13,lp:700});O({t:'sawtooth',f:182,f2:96,d:.7,a:.03,g:.15,lp:900,w:.55});O({t:'sine',f:70,f2:38,d:.35,a:.005,g:.5});N({f:420,f2:900,q:.8,d:.7,a:.05,g:.16});break;
+case'tk':{const n=o.n||1;this.croak?this.croak(t,150+n*26,.07,.34*v,70,[700+n*90,1900+n*120],26):0;O({t:'triangle',f:[0,392,440,494,587,659,784,988][n],d:.16,g:.16,lp:3200});O({t:'sine',f:[0,392,440,494,587,659,784,988][n]/2,d:.20,g:.14});break}
+case'rtalk':O({t:'sine',f:988,d:.30,a:.004,g:.060});O({t:'sine',f:784,d:.42,a:.004,g:.060,w:.17});for(let i=0;i<4;i++)O({t:'square',f:300+R()*260,d:.05,g:.018,lp:1500,w:.36+i*.085});break;
+case'beat':O({t:'sine',f:62,f2:40,d:.16,a:.006,g:.9});O({t:'sine',f:54,f2:36,d:.18,a:.006,g:.6,w:.19});break;
+case'drip':O({t:'sine',f:1250,f2:640,d:.10,a:.002,g:.20});break;
+case'tick':this.croak?this.croak(t,210,.045,.22*v,80,[900,2300],20):O({t:'square',f:900,d:.03,g:.06});break;
 case'slip':N({f:1750,f2:1250,q:5,d:1.15,a:.06,g:.15});N({f:2600,f2:1900,q:6,d:1.0,a:.06,g:.07});break;
 case'skid':N({f:1500,f2:850,q:3.2,d:1.9,a:.1,g:.38});N({f:2300,f2:1300,q:4,d:1.7,a:.1,g:.20});break;
 case'braam':for(const d of[0,.07,-.09,12.04])O({t:'sawtooth',f:mid(38+d),d:2.6,a:.09,g:.17,lp:300,lp2:1500});O({f:mid(26),d:2.8,g:.8,a:.05});break;
@@ -76,7 +81,7 @@ music(s){this.st=s}
 L(n){return this.lay[n]||0}
 tick(ahead=.18,f=0){if(!this.ctx)return;const c=this.ctx;if(c.state=='suspended'&&!f)return;if(this.nt<c.currentTime-.5)this.nt=c.currentTime+.05;while(this.nt<c.currentTime+ahead){this.note(this.step,this.nt);this.nt+=this.S;this.step++}}
 get S(){return 15/({title:66,calm:74,tense:84,fight:112,chase:132,boss:118,end:66}[this.ms]||80)}
-note(i,t){const q=i%16,b=(i/16|0);if(q==0)this.ms=this.st;const m=this.ms||'none';const tg={title:{pad:.9,bell:.5,sub:.5},calm:{pad:.75,bell:.45,sub:.45,pulse:.25},tense:{pad:.7,sub:.7,pulse:.8,bell:.3,tick:.5},fight:{pad:.45,sub:.9,str:1,drum:1,tick:.8,brass:.7,bell:.35},chase:{pad:.4,sub:1,str:1,drum:1,tick:1,brass:.55,bell:.4,drv:1},boss:{pad:.5,sub:1,str:1,drum:1.1,tick:.7,brass:1,bell:.5},end:{pad:1,bell:.7,sub:.5}}[m]||{};for(const k of['pad','bell','sub','pulse','str','drum','tick','brass','drv']){const x=tg[k]||0;this.lay[k]=(this.lay[k]||0)+(x-(this.lay[k]||0))*(x>(this.lay[k]||0)?.16:.07);if(!x&&this.lay[k]<.02)this.lay[k]=0}
+note(i,t){const q=i%16,b=(i/16|0);if(q==0)this.ms=this.st;const m=this.ms||'none';const tg={title:{pad:.9,bell:.5,sub:.5},calm:{pad:.75,bell:.45,sub:.45,pulse:.25},tense:{pad:.7,sub:.7,pulse:.8,bell:.3,tick:.5},fight:{pad:.45,sub:.9,str:1,drum:1,tick:.8,brass:.7,bell:.35},chase:{pad:.4,sub:1,str:1,drum:1,tick:1,brass:.55,bell:.4,drv:1},boss:{pad:.5,sub:1,str:1,drum:1.1,tick:.7,brass:1,bell:.5},end:{pad:1,bell:.7,sub:.5}}[m]||{};for(const k of['pad','bell','sub','pulse','str','drum','tick','brass','drv']){const cb=Math.min(1,(this.cb||0)/24),x=(tg[k]||0)*(m!='fight'&&m!='boss'?1:k=='drum'?.55+.70*cb:k=='tick'?.35+.9*cb:k=='brass'?.4+.75*cb:1);this.lay[k]=(this.lay[k]||0)+(x-(this.lay[k]||0))*(x>(this.lay[k]||0)?.16:.07);if(!x&&this.lay[k]<.02)this.lay[k]=0}
 // D minor with the flat second of a pelog scale; four chords of two bars each
 const CH=[[38,[50,57,62,65]],[34,[50,53,58,65]],[39,[51,55,58,63]],[33,[49,52,57,61]]],cb=(b>>1)%4,[root,ch]=CH[cb],l=this.lay,S=this.S,out=this.mus;
 if(q==0&&b%2==0&&l.pad>.02)for(const n of ch)for(const d of[-.06,.05]){this.O(t,{t:'sawtooth',f:mid(n+d),a:S*6,d:S*30,g:.034*l.pad,lp:480,lp2:1050+300*l.str,out})}
@@ -92,6 +97,9 @@ if(l.brass>.3&&b%4==2&&(q==0||q==3||q==6))for(const n of[root+12,root+15,root+24
 if(l.bell>.02){const G=[62,63,65,69,70,74],MO=[[0,0],[4,1],[6,3],[8,2],[12,0]],MB=[[0,3],[4,4],[6,3],[10,1],[12,0]];const mo=(b%4==0?MO:b%4==2?MB:[]).find(x=>x[0]==q);if(mo)this.bar(t,mid(G[mo[1]]),.120*l.bell,out);if((m=='fight'||m=='chase'||m=='boss')&&q%4==2&&b%2)this.bar(t,mid(G[(q/2+b)%6]+12),.050*l.bell,out)}}
 bar(t,f,g,out){for(const[r,a,d]of[[1,1,1.9],[2.76,.42,.9],[5.4,.20,.35],[2.01,.15,1.2]])this.O(t,{f:f*r,g:g*a,d,a:.002,out})}
 // ---- Kai-02 speaks with the voice of the device, if it has an Indonesian one
-say(t,on=true){try{const S=window.speechSynthesis;if(!S||!on||!this.vs)return;const V=S.getVoices().find(v=>/^id/i.test(v.lang));if(!V)return;S.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[—…]/g,', '));u.voice=V;u.lang=V.lang;u.pitch=.62;u.rate=1.06;u.volume=Math.min(1,this.vs);S.speak(u)}catch(_){}}
+say(t,on=true,o={}){try{const S=window.speechSynthesis;if(!S||!on||!this.vs||o.soft&&S.speaking)return;const V=S.getVoices().find(v=>/^id/i.test(v.lang));if(!V)return;S.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[—…]/g,', '));u.voice=V;u.lang=V.lang;u.pitch=o.pitch??.62;u.rate=o.rate??1.06;u.volume=Math.min(1,this.vs*(o.v??1));S.speak(u)}catch(_){}}
+// total silence for a moment; and the music steps back while the heart is beating
+duck(T=1){if(!this.ctx)return;const t=this.ctx.currentTime,g=this.lim.gain;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(0,t+.03);g.setValueAtTime(0,t+T);g.linearRampToValueAtTime(1,t+T+.12)}
+low(v){this.lw=v;if(!this.ctx)return;this.mus.gain.setTargetAtTime(this.vm*(v?.10:1),this.ctx.currentTime,v?.12:.5)}
 hush(){try{window.speechSynthesis&&window.speechSynthesis.cancel()}catch(_){}}}
 

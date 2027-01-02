@@ -3,7 +3,7 @@ import * as THREE from 'three';import {wrap,damp,clamp,smooth} from './player.js
 const V=()=>new THREE.Vector3,a=V(),b=V(),c=V(),d=V(),UP=new THREE.Vector3(0,1,0),qa=new THREE.Quaternion;
 export class Cam{constructor(cam){this.c=cam;this.yaw=0;this.pit=.12;this.d=3.6;this.f=V();this.sh=0;this.t=0;this.fov=60;this.idle=9;this.side=.42;this.h=1.52;this.shot=null;this.bl=0;this.fp=V();this.fl=V();this.roll=0;this.kick=0;this.fo=0}
 snap(p,yaw,pit=.12){this.yaw=yaw;this.pit=pit;this.f.copy(p);this.f.y+=this.h;this.d=3.6;this.first=true}
-shake(k){this.sh=Math.min(1.2,Math.max(this.sh,k))}
+shake(k){if(this.calm)k*=.22;this.sh=Math.min(1.2,Math.max(this.sh,k))}
 // from the picture that is on screen now into the play camera, without a cut
 flow(T=.9){const k=this.c;this.shot=null;this.fw={p:k.position.clone(),q:k.quaternion.clone(),f:k.fov,t:0,T,h:null}}
 // a shot is a function(t)->{p,l,f,r}; it ends by itself after T seconds, or stays until cleared
@@ -16,7 +16,7 @@ if(port){D*=1.22;S*=.5;F=Math.min(88,F+15)}else if(A>1.9)F-=3;
 if(this.idle>1.0&&sp>1.5&&mode!='fight'){const to=mode=='climb'?P.yaw:Math.atan2(P.v.x,P.v.z),dy=wrap(to-this.yaw),k=mode=='glide'?1.9:mode=='climb'?2:.95*(1-Math.pow(Math.abs(dy)/Math.PI,2));this.yaw=wrap(this.yaw+clamp(dy,-1.2,1.2)*k*dt*Math.min(1,(this.idle-1)*2));this.pit=damp(this.pit,mode=='glide'?.30:mode=='climb'?-.10:P.v.y<-6?.45:.14,1.1,dt)}
 if(mode=='fight'&&o.near&&this.idle>.9){const w=wrap(Math.atan2(o.near.x-P.pos.x,o.near.z-P.pos.z)-this.yaw),e=Math.abs(w)-.62;if(e>0)this.yaw=wrap(this.yaw+Math.sign(w)*Math.min(e,1.1)*1.9*dt);this.pit=damp(this.pit,.27,.9,dt)}
 if(o.yaw!=null&&this.idle>.6)this.yaw=wrap(this.yaw+wrap(o.yaw-this.yaw)*(1-Math.exp(-dt*1.6)));
-a.copy(P.pos);a.y+=H;if(o.focus&&mode=='fight'){a.lerp(b.copy(o.focus).setY(o.focus.y+H),.38)}if(this.first){this.f.copy(a);this.first=false}this.f.x=damp(this.f.x,a.x,kf,dt);this.f.z=damp(this.f.z,a.z,kf,dt);this.f.y=damp(this.f.y,a.y,P.st=='ground'?9:16,dt);
+a.copy(P.pos);a.y+=H;if(o.focus&&mode=='fight'){a.lerp(b.copy(o.focus).setY(o.focus.y+H),port?.15:.38)}if(this.first){this.f.copy(a);this.first=false}this.f.x=damp(this.f.x,a.x,kf,dt);this.f.z=damp(this.f.z,a.z,kf,dt);this.f.y=damp(this.f.y,a.y,P.st=='ground'?9:16,dt);
 const cp=Math.cos(this.pit),dir=c.set(-Math.sin(this.yaw)*cp,Math.sin(this.pit),-Math.cos(this.yaw)*cp);this.S=damp(this.S??S,S,5,dt);const rx=-Math.cos(this.yaw),rz=Math.sin(this.yaw);b.copy(this.f);b.x+=rx*this.S;b.z+=rz*this.S;
 let L=D;if(solid){const sr=solid.ray(this.f,d.set(rx,0,rz),this.S+.25);if(sr<this.S+.25){b.copy(this.f);b.x+=rx*Math.max(0,sr-.25);b.z+=rz*Math.max(0,sr-.25)}for(const[ox,oy]of[[0,0],[.22,.12],[-.22,.12],[0,-.18]]){d.copy(b);d.x+=rx*ox;d.z+=rz*ox;d.y+=oy;const r=solid.ray(d,dir,D+.3);if(r<D+.3)L=Math.min(L,r-.28)}}L=Math.max(.7,L);this.d=L<this.d?damp(this.d,L,26,dt):damp(this.d,L,3.2,dt);
 const pos=a.copy(b).addScaledVector(dir,this.d);if(solid){const g=solid.ground(pos.x,pos.z,pos.y+1.2,.1);if(pos.y<g+.22)pos.y=g+.22}const look=b;let fv=F,ro=0;this.fov=damp(this.fov,F,4,dt);fv=this.fov+this.fo;
