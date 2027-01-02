@@ -7,6 +7,7 @@ Halaman dengar: https://rddx02-sketch.github.io/Lagu%20Tokek%20Man/
 | File | Isi |
 |---|---|
 | `Tokek-Man-Takkan-Padam.mp3` | Takkan Padam · Lagu tema resmi film Tokek Man · 3:30 |
+| `Tokek-Man-Not-Tonight.mp3` | Not Tonight · Rock power ballad · Inggris · 2:48 |
 | `Tokek-Man-Urip-Iku-Urup.mp3` | Urip Iku Urup · Hidup Itu Menyala · Jawa, Indonesia, Inggris, Jepang · 2:36 |
 | `Tokek-Man-Alon-Alon-Pinggir-Jalan.mp3` | Alon-Alon (You're Not Alone) — Versi Pinggir Jalan · Pelan-Pelan · Indonesia, Jawa, Inggris, Jepang · 1:57 |
 | `Tokek-Man-Alon-Alon-Anak-12-Tahun.mp3` | Alon-Alon (You're Not Alone) — Versi Anak 12 Tahun · Pelan-Pelan · Indonesia, Jawa, Inggris, Jepang · 2:01 |
@@ -25,6 +26,52 @@ Halaman dengar: https://rddx02-sketch.github.io/Lagu%20Tokek%20Man/
 ## Aturan nama file
 
 `Tokek-Man-<Judul>-<Versi>.mp3`, tanpa spasi.
+
+## Lirik: Not Tonight
+
+```
+I've been broken, I've been low
+Carried scars nobody knows
+Every night I hear them say
+Just give up and walk away
+
+But there's a fire I can't put out
+And it's calling to me now
+
+Not tonight, I won't fall
+With my back against the wall
+Let the dark come, let it try
+I'm still standing, I'm alive
+Not tonight, not tonight
+I will be your light
+
+I'm no angel, I'm no king
+Just a man who won't give in
+If you're tired, if you're scared
+Take my hand, I'll meet you there
+
+'Cause there's a fire I can't put out
+And it's calling to us now
+
+Not tonight, I won't fall
+With my back against the wall
+Let the dark come, let it try
+I'm still standing, I'm alive
+Not tonight, not tonight
+I will be your light
+
+When the whole world's closing in
+We rise, we rise again
+One more step, one more breath
+We're not done yet
+
+Not tonight, we won't fall
+With our backs against the wall
+Let the dark come, let it try
+We're still standing, we're alive
+Not tonight, not tonight
+We will be the light
+```
 
 ## Lirik: Urip Iku Urup
 
